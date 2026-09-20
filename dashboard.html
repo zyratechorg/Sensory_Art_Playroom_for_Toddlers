@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMinds | Parent Dashboard</title>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        :root {
+            --dash-bar-h: 76px;
+            --dash-sidebar-w: 280px;
+        }
+
+        /* ---------------------------------------------------------------
+           Dashboard top bar
+           Brand sits in a column the exact width of the sidebar, so the
+           divider below it continues the sidebar edge. Below 1025px that
+           column collapses and the hamburger appears.
+           --------------------------------------------------------------- */
+        .dash-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--dash-bar-h);
+            z-index: 1000;
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .dash-bar {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .dash-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+            width: var(--dash-sidebar-w);
+            flex-shrink: 0;
+            padding-inline: var(--spacing-3);
+            border-inline-end: 1px solid var(--color-border);
+        }
+
+        .dash-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-inline-start: auto;
+            padding-inline: var(--spacing-4);
+        }
+
+        /* Tinted fill so the icons read against the white bar */
+        .dash-bar .icon-btn {
+            background-color: var(--color-bg);
+            box-shadow: none;
+        }
+
+        .dash-bar .icon-btn:hover {
+            background-color: var(--color-surface-hover);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Profile button + menu */
+        .profile-menu { position: relative; }
+
+        .profile-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--color-primary-soft);
+            border: 1px solid var(--color-border);
+            color: var(--color-primary);
+            font-size: 1.3rem;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: box-shadow var(--transition-fast), transform var(--transition-bounce);
+        }
+
+        .profile-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .profile-btn[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--color-primary-soft); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            inset-inline-end: 0;
+            min-width: 240px;
+            padding: 8px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+            z-index: 1002;
+        }
+
+        .profile-dropdown.open { opacity: 1; visibility: visible; transform: none; }
+
+        .profile-head {
+            padding: 8px 12px 12px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: start;
+        }
+
+        .profile-head strong { display: block; font-size: var(--size-label); }
+        .profile-head span { font-size: var(--size-caption); color: var(--color-text-muted); }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: var(--radius-xs);
+            background: none;
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-size: var(--size-label);
+            text-align: start;
+            cursor: pointer;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .profile-item i { font-size: 1.15rem; }
+        .profile-item:hover { background-color: var(--color-surface-hover); color: var(--color-primary); }
+        .profile-item.danger { color: var(--color-error); }
+        .profile-item.danger:hover { background-color: rgba(217, 83, 79, 0.1); color: var(--color-error); }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: calc(100vh - var(--dash-bar-h));
+            margin-top: var(--dash-bar-h);
+        }
+
+        .dashboard-sidebar {
+            width: var(--dash-sidebar-w);
+            background-color: var(--color-surface);
+            border-inline-end: 1px solid var(--color-border);
+            padding: var(--spacing-4) var(--spacing-3);
+            flex-shrink: 0;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--color-text-muted);
+            border-radius: var(--radius-base);
+            margin-bottom: 8px;
+            font-weight: var(--weight-label);
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .dashboard-nav-link:hover {
+            background-color: var(--color-surface-hover);
+            color: var(--color-primary);
+        }
+
+        .dashboard-nav-link.active {
+            background-color: var(--color-primary-soft);
+            color: var(--color-primary);
+        }
+
+        .dashboard-content {
+            flex-grow: 1;
+            padding: var(--spacing-5);
+            background-color: var(--color-bg);
+            overflow-y: auto;
+        }
+
+        .dashboard-section {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stat cards */
+        .stat-card {
+            background-color: var(--color-surface);
+            padding: var(--spacing-4);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .stat-card .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+        
+        /* Time Slots mock */
+        .time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .time-slot {
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .time-slot.available:hover {
+            border-color: var(--color-secondary);
+            background-color: var(--color-secondary-soft);
+        }
+        .time-slot.unavailable {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: var(--color-surface-hover);
+        }
+        .time-slot.selected {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-soft);
+        }
+        .time-slot strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        .slot-capacity {
+            font-size: var(--size-caption);
+            color: var(--color-text-muted);
+        }
+
+        /* ---------------------------------------------------------------
+           Booking list
+           --------------------------------------------------------------- */
+        .booking-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .booking-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background-color: var(--color-surface-2);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .booking-item:hover {
+            border-color: var(--color-border-strong);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Little calendar chip, so the date reads at a glance */
+        .booking-date {
+            flex-shrink: 0;
+            width: 52px;
+            padding: 7px 0;
+            border-radius: 12px;
+            text-align: center;
+            line-height: 1.1;
+            background-color: var(--color-primary-soft);
+            color: var(--color-primary);
+        }
+
+        .booking-date .m {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .booking-date .d {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .booking-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .booking-body strong {
+            display: block;
+            font-size: var(--size-label);
+            line-height: 1.3;
+        }
+
+        .booking-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 12px;
+            margin-top: 3px;
+            font-size: var(--size-caption);
+            color: var(--color-text-muted);
+        }
+
+        .booking-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .booking-item .btn {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            min-height: 36px;
+            font-size: 0.85rem;
+        }
+
+        /* ---------------------------------------------------------------
+           Billing
+           --------------------------------------------------------------- */
+        .pay-method {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background-color: var(--color-surface-2);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .pay-method-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            color: #fff;
+            background-image: linear-gradient(135deg, #3C3350, #23182B);
+        }
+
+        .pay-method-body { flex: 1; min-width: 0; }
+        .pay-method-body strong { display: block; font-size: var(--size-label); }
+        .pay-method-body small { font-size: var(--size-caption); color: var(--color-text-muted); }
+
+        .pill {
+            flex-shrink: 0;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background-color: var(--color-success);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 640;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Scrolls rather than crushing the columns in a narrow panel */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .txn-table {
+            width: 100%;
+            min-width: 420px;
+            text-align: left;
+            border-collapse: collapse;
+        }
+
+        .txn-table th {
+            padding: 10px 14px 10px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: var(--size-eyebrow);
+            font-weight: 640;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+
+        .txn-table td {
+            padding: 14px 14px 14px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: var(--size-label);
+            white-space: nowrap;
+        }
+
+        .txn-table tbody tr:last-child td { border-bottom: none; }
+        .txn-table tbody tr { transition: background-color var(--transition-fast); }
+        .txn-table tbody tr:hover { background-color: var(--color-surface-hover); }
+        .txn-table .col-date { color: var(--color-text-muted); }
+        .txn-table .col-amount { font-weight: 620; }
+        .txn-table .col-receipt { padding-right: 0; text-align: end; }
+
+        /* Download receipt button */
+        .icon-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            color: var(--color-text-muted);
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: color var(--transition-fast), background-color var(--transition-fast),
+                        border-color var(--transition-fast), box-shadow var(--transition-fast),
+                        transform var(--transition-bounce);
+        }
+
+        .icon-action:hover,
+        .icon-action:focus-visible {
+            color: var(--color-primary);
+            background-color: var(--color-primary-soft);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-action:active { transform: translateY(0); }
+        .icon-action:hover i { animation: dl-nudge 0.5s ease-in-out; }
+
+        @keyframes dl-nudge {
+            0%, 100% { transform: translateY(0); }
+            45%      { transform: translateY(3px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .icon-action:hover i { animation: none; }
+        }
+
+        @media (max-width: 560px) {
+            .booking-item { flex-wrap: wrap; }
+            .booking-item .btn { width: 100%; }
+
+            /* Reclaim the width the card padding was eating */
+            .dashboard-content .card { padding: var(--spacing-3); }
+
+            /* The pill and icon left ~80px for the card name, so it wrapped a
+               word per line. Drop the pill under the text instead. */
+            .pay-method {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                align-items: center;
+                gap: 10px 12px;
+            }
+
+            .pay-method-body { grid-column: 2; }
+            .pill { grid-column: 2; justify-self: start; }
+
+            /* A 4-column table cannot fit here - horizontal scroll just hid
+               Amount and Receipt, so each row becomes its own labelled card. */
+            .txn-table,
+            .txn-table tbody,
+            .txn-table tr,
+            .txn-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .txn-table { min-width: 0; }
+            .txn-table thead { display: none; }
+
+            .txn-table tbody tr {
+                padding: 12px 14px;
+                margin-bottom: 10px;
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-sm);
+                background-color: var(--color-surface-2);
+            }
+
+            .txn-table tbody tr:last-child { margin-bottom: 0; }
+
+            .txn-table td {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 4px 0;
+                border-bottom: none;
+                white-space: normal;
+            }
+
+            .txn-table td::before {
+                content: attr(data-label);
+                flex-shrink: 0;
+                font-size: var(--size-eyebrow);
+                font-weight: 640;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--color-text-muted);
+            }
+
+            .txn-table .col-receipt { text-align: start; padding-top: 8px; }
+        }
+
+        /* Mobile adjustments */
+        .dash-menu-toggle { display: none; }
+
+        @media (max-width: 1024px) {
+            /* Brand column collapses; hamburger takes over */
+            .dash-brand {
+                width: auto;
+                border-inline-end: none;
+            }
+            .dash-menu-toggle { display: inline-flex; }
+            .dash-bar-actions { padding-inline: var(--spacing-3); }
+
+            .dashboard-sidebar {
+                position: fixed;
+                left: -100%;
+                top: var(--dash-bar-h);
+                height: calc(100vh - var(--dash-bar-h));
+                z-index: 999;
+                box-shadow: var(--shadow-xl);
+            }
+            .dashboard-sidebar.open {
+                left: 0;
+            }
+            [dir="rtl"] .dashboard-sidebar {
+                left: auto;
+                right: -100%;
+            }
+            [dir="rtl"] .dashboard-sidebar.open { right: 0; }
+        }
+
+        @media (max-width: 480px) {
+            :root { --dash-bar-h: 68px; }
+            .dash-brand { padding-inline: var(--spacing-2); gap: 8px; }
+            .dash-bar-actions { padding-inline: var(--spacing-2); gap: 6px; }
+            .dash-brand .logo { font-size: 1.2rem; }
+            .dash-brand .logo i { width: 34px; height: 34px; font-size: 1.1rem; border-radius: 11px; }
+            .dash-bar .icon-btn,
+            .profile-btn { width: 38px; height: 38px; font-size: 1rem; }
+            .dashboard-content { padding: var(--spacing-3); }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="dash-header">
+        <div class="dash-bar">
+            <!-- Brand column (matches sidebar width on desktop) -->
+            <div class="dash-brand">
+                <button class="icon-btn dash-menu-toggle" aria-label="Toggle Dashboard Menu"><i class="ph ph-list"></i></button>
+                <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            </div>
+
+            <!-- Bar actions -->
+            <div class="dash-bar-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode" title="Toggle dark mode">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL" title="Toggle Right-to-Left">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+
+                <div class="profile-menu">
+                    <button class="profile-btn" id="profile-btn" aria-label="Account menu" aria-expanded="false" aria-haspopup="true" aria-controls="profile-dropdown">
+                        <i class="ph ph-user-circle"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown" role="menu" aria-labelledby="profile-btn">
+                        <div class="profile-head">
+                            <strong>Sarah Thompson</strong>
+                            <span>sarah@example.com</span>
+                        </div>
+                        <a href="#" class="profile-item" role="menuitem" data-target="section-family"><i class="ph ph-users"></i> My Family</a>
+                        <a href="#" class="profile-item" role="menuitem" data-target="section-billing"><i class="ph ph-credit-card"></i> Billing</a>
+                        <a href="#" class="profile-item" role="menuitem" data-target="section-settings"><i class="ph ph-gear"></i> Settings</a>
+                        <a href="index.html" class="profile-item" role="menuitem"><i class="ph ph-house"></i> Back to site</a>
+                        <a href="index.html" class="profile-item danger" role="menuitem"><i class="ph ph-sign-out"></i> Log out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <h4 style="margin-bottom: 24px; color: var(--color-text-muted); font-size: var(--size-caption); text-transform: uppercase;">Main Menu</h4>
+            
+            <a href="#" class="dashboard-nav-link active" data-target="section-overview">
+                <i class="ph ph-squares-four"></i> Overview
+            </a>
+            <a href="#" class="dashboard-nav-link" data-target="section-book">
+                <i class="ph ph-calendar-plus"></i> Book a Session
+            </a>
+            <a href="#" class="dashboard-nav-link" data-target="section-passes">
+                <i class="ph ph-ticket"></i> My Passes
+            </a>
+            <a href="#" class="dashboard-nav-link" data-target="section-events">
+                <i class="ph ph-sparkle"></i> Themed Events
+            </a>
+            
+            <h4 style="margin-top: 32px; margin-bottom: 24px; color: var(--color-text-muted); font-size: var(--size-caption); text-transform: uppercase;">Account</h4>
+            
+            <a href="#" class="dashboard-nav-link" data-target="section-family">
+                <i class="ph ph-users"></i> My Family
+            </a>
+            <a href="#" class="dashboard-nav-link" data-target="section-billing">
+                <i class="ph ph-credit-card"></i> Payments & Billing
+            </a>
+            <a href="#" class="dashboard-nav-link" data-target="section-settings">
+                <i class="ph ph-gear"></i> Settings
+            </a>
+            <a href="index.html" class="dashboard-nav-link" style="margin-top: auto; color: var(--color-error);">
+                <i class="ph ph-sign-out"></i> Logout
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            
+            <!-- OVERVIEW SECTION -->
+            <section id="section-overview" class="dashboard-section active" style="padding: 0;">
+                <h1 style="margin-bottom: 8px;">Welcome back, Sarah!</h1>
+                <p class="lead-text" style="margin-bottom: 32px;">Here's what's happening at MiniMinds.</p>
+
+                <div class="grid grid-3" style="margin-bottom: 40px;">
+                    <div class="stat-card">
+                        <div class="icon" style="background-color: var(--color-primary-soft); color: var(--color-primary);"><i class="ph-fill ph-ticket"></i></div>
+                        <div>
+                            <p style="margin: 0; font-size: var(--size-caption); color: var(--color-text-muted);">Remaining Visits</p>
+                            <h3 style="margin: 0;">8 <span style="font-size: 1rem; font-weight: normal;">(10-Visit Pass)</span></h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon" style="background-color: var(--color-secondary-soft); color: var(--color-secondary);"><i class="ph-fill ph-calendar"></i></div>
+                        <div>
+                            <p style="margin: 0; font-size: var(--size-caption); color: var(--color-text-muted);">Next Session</p>
+                            <h3 style="margin: 0;">Tomorrow, 10 AM</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon" style="background-color: var(--color-accent-soft); color: var(--color-accent);"><i class="ph-fill ph-star"></i></div>
+                        <div>
+                            <p style="margin: 0; font-size: var(--size-caption); color: var(--color-text-muted);">Loyalty Points</p>
+                            <h3 style="margin: 0;">450</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card" style="align-items: flex-start; text-align: left;">
+                        <h3>Upcoming Bookings</h3>
+
+                        <div class="booking-list">
+                            <div class="booking-item">
+                                <div class="booking-date">
+                                    <span class="m">Oct</span>
+                                    <span class="d">24</span>
+                                </div>
+                                <div class="booking-body">
+                                    <strong>Messy Art Studio</strong>
+                                    <div class="booking-meta">
+                                        <span><i class="ph ph-clock"></i> 10:00 AM</span>
+                                        <span><i class="ph ph-baby"></i> Leo</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline">Manage</button>
+                            </div>
+
+                            <div class="booking-item">
+                                <div class="booking-date">
+                                    <span class="m">Nov</span>
+                                    <span class="d">02</span>
+                                </div>
+                                <div class="booking-body">
+                                    <strong>Light &amp; Sound Room</strong>
+                                    <div class="booking-meta">
+                                        <span><i class="ph ph-clock"></i> 01:00 PM</span>
+                                        <span><i class="ph ph-baby"></i> Leo</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline">Manage</button>
+                            </div>
+                        </div>
+
+                        <a href="#" class="dashboard-nav-link" style="padding: 0; margin-top: 16px;" data-target="section-book">Book another session <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card" style="align-items: flex-start; text-align: left;">
+                        <h3>Recent Updates</h3>
+                        <div style="background-color: var(--color-surface-hover); padding: 16px; border-radius: var(--radius-base); width: 100%;">
+                            <strong>New Theme: Under the Sea!</strong>
+                            <p style="margin-top: 4px; margin-bottom: 0; font-size: var(--size-caption);">Join us next week as we transform the Sensory Room into an underwater adventure.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOOK A SESSION -->
+            <section id="section-book" class="dashboard-section" style="padding: 0;">
+                <h2>Book a Session</h2>
+                <div class="card" style="text-align: left; align-items: stretch; max-width: 800px;">
+                    <div class="grid grid-2" style="gap: 24px; margin-bottom: 24px;">
+                        <div class="form-group">
+                            <label class="form-label">Select Zone</label>
+                            <select id="booking-zone" class="form-control">
+                                <option value="">Choose a zone...</option>
+                                <option value="messy">Messy Art Studio</option>
+                                <option value="light">Light & Sound Room</option>
+                                <option value="tactile">Tactile Discovery & Ball Pit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Select Date</label>
+                            <input type="date" id="booking-date" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <hr style="border: none; border-bottom: 1px solid var(--color-border); margin-bottom: 24px;">
+                    
+                    <label class="form-label">Available Time Slots</label>
+                    <div id="time-slots" class="time-slots-grid">
+                        <p class="lead-text" style="grid-column: 1/-1;">Please select a zone and date to view availability.</p>
+                    </div>
+
+                    <div style="margin-top: 32px; display: flex; justify-content: flex-end;">
+                        <button id="btn-confirm-booking" class="btn btn-primary" disabled>Confirm Booking</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY PASSES -->
+            <section id="section-passes" class="dashboard-section" style="padding: 0;">
+                <h2>My Passes</h2>
+                <div class="grid grid-2">
+                    <div class="card" style="align-items: flex-start; text-align: left; border: 2px solid var(--color-primary);">
+                        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-bottom: 16px;">
+                            <h3 style="margin: 0;">10-Visit Pass</h3>
+                            <span style="background-color: var(--color-success); color: white; padding: 4px 12px; border-radius: var(--radius-pill); font-size: var(--size-caption);">Active</span>
+                        </div>
+                        <div style="width: 100%; background-color: var(--color-border); height: 8px; border-radius: 4px; margin-bottom: 8px; overflow: hidden;">
+                            <div style="width: 20%; background-color: var(--color-primary); height: 100%;"></div>
+                        </div>
+                        <p style="font-size: var(--size-caption); color: var(--color-text-muted);">2 visits used, 8 remaining. Expires April 2027.</p>
+                        <button class="btn btn-outline" style="margin-top: 16px;">View History</button>
+                    </div>
+
+                    <div class="card" style="align-items: center; justify-content: center; border: 2px dashed var(--color-border); background: transparent; cursor: pointer;">
+                        <i class="ph ph-plus-circle" style="font-size: 3rem; color: var(--color-text-muted); margin-bottom: 16px;"></i>
+                        <h4>Purchase New Pass</h4>
+                        <p style="color: var(--color-text-muted); font-size: var(--size-caption);">Top up visits or subscribe</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THEMED EVENTS -->
+            <section id="section-events" class="dashboard-section" style="padding: 0;">
+                <h2>Themed Events</h2>
+                <div class="grid grid-2">
+                    <div class="card" style="padding: 0; overflow: hidden; align-items: flex-start; text-align: left;">
+                        <img src="https://images.unsplash.com/photo-1602621946849-0df84b81cb13?auto=format&fit=crop&w=600&q=80" style="border-radius: 0; height: 150px; width: 100%; object-fit: cover;">
+                        <div style="padding: 24px; width: 100%;">
+                            <h3 style="margin-bottom: 8px;">Spooky Sensory Halloween</h3>
+                            <p style="color: var(--color-text-muted); font-size: var(--size-caption); margin-bottom: 16px;"><i class="ph ph-calendar"></i> Oct 30, 4:00 PM</p>
+                            <button class="btn btn-primary btn-full">RSVP Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAMILY -->
+            <section id="section-family" class="dashboard-section" style="padding: 0;">
+                <h2>My Family</h2>
+                <div class="card" style="text-align: left; align-items: flex-start; max-width: 600px; margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 16px; margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background-color: var(--color-secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">L</div>
+                            <div>
+                                <strong style="display: block;">Leo</strong>
+                                <span style="font-size: var(--size-caption); color: var(--color-text-muted);">Age 2.5 yrs</span>
+                            </div>
+                        </div>
+                        <button class="icon-btn"><i class="ph ph-pencil-simple"></i></button>
+                    </div>
+                    <div>
+                        <strong>Allergies / Notes for Staff:</strong>
+                        <p style="margin-top: 4px; color: var(--color-text-muted);">No dairy. Can be shy around loud noises.</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline"><i class="ph ph-plus"></i> Add Child</button>
+            </section>
+
+            <!-- BILLING -->
+            <section id="section-billing" class="dashboard-section" style="padding: 0;">
+                <h2>Payments & Billing</h2>
+                <div class="card" style="text-align: left; align-items: stretch; max-width: 800px;">
+                    <h4 style="margin-bottom: 16px;">Payment Methods</h4>
+                    <div class="pay-method">
+                        <span class="pay-method-icon"><i class="ph-fill ph-credit-card"></i></span>
+                        <div class="pay-method-body">
+                            <strong>Visa ending in 4242</strong>
+                            <small>Expires 08 / 2028</small>
+                        </div>
+                        <span class="pill">Default</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 16px;">Recent Transactions</h4>
+                    <div class="table-wrap">
+                        <table class="txn-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col" class="col-receipt">Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-date" data-label="Date">Oct 01, 2026</td>
+                                    <td data-label="Item">10-Visit Pass</td>
+                                    <td class="col-amount" data-label="Amount">$199.00</td>
+                                    <td class="col-receipt" data-label="Receipt">
+                                        <a href="#" class="icon-action" aria-label="Download receipt for 10-Visit Pass"
+                                            title="Download receipt"><i class="ph ph-download-simple"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-date" data-label="Date">Sep 12, 2026</td>
+                                    <td data-label="Item">Drop-in session</td>
+                                    <td class="col-amount" data-label="Amount">$25.00</td>
+                                    <td class="col-receipt" data-label="Receipt">
+                                        <a href="#" class="icon-action" aria-label="Download receipt for drop-in session"
+                                            title="Download receipt"><i class="ph ph-download-simple"></i></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="section-settings" class="dashboard-section" style="padding: 0;">
+                <h2>Settings</h2>
+                <div class="card" style="text-align: left; align-items: stretch; max-width: 600px;">
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Parent Name</label>
+                            <input type="text" class="form-control" value="Sarah Thomas">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" value="sarah@example.com">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label class="form-label">Notification Preferences</label>
+                            <div class="checkbox-wrap">
+                                <input type="checkbox" id="notif1" checked>
+                                <label for="notif1">Email me booking confirmations</label>
+                            </div>
+                            <div class="checkbox-wrap">
+                                <input type="checkbox" id="notif2" checked>
+                                <label for="notif2">Email me about new themed events</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Need both scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

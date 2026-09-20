@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMinds | Birthday Parties</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <style>
+        /* FAQ Accordion Styling using HTML5 details */
+        details {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: 16px 24px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-fast);
+        }
+
+        details:hover {
+            box-shadow: var(--shadow-soft);
+        }
+
+        summary {
+            font-weight: var(--weight-h4);
+            font-family: var(--font-heading);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+            /* Hide default arrow */
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        details p {
+            margin-top: 16px;
+            margin-bottom: 0;
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="sessions-passes.html" class="nav-link">Sessions & Passes</a>
+                <a href="birthday-parties.html" class="nav-link active">Birthday Parties</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL" title="Toggle Right-to-Left">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+                <div class="desktop-auth">
+                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i
+                            class="ph ph-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger" aria-label="Menu"><i class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay"></div>
+    <div class="mobile-drawer">
+        <div class="drawer-header">
+            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
+            <button class="drawer-close"><i class="ph ph-x"></i></button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="sessions-passes.html" class="mobile-nav-link">Sessions & Passes</a>
+            <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
+            <a href="contact.html" class="mobile-nav-link">Contact</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+        </nav>
+    </div>
+
+    <main class="page-main">
+
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-balloon"></i> Parties</span>
+                <h1>Celebrate at MiniMinds</h1>
+                <p class="lead-text">Messy, sensory, joyful birthdays. We handle the setup and the cleanup.</p>
+            </div>
+
+            <!-- Party Packages -->
+            <div class="grid grid-3">
+                <div class="card pricing-card">
+                    <h3>Basic Package</h3>
+                    <p>Perfect for small playdates</p>
+                    <div class="price">$350</div>
+                    <ul class="feature-list">
+                        <li><i class="ph-fill ph-check-circle"></i> 90 minutes of private play</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Up to 10 children</li>
+                        <li><i class="ph-fill ph-check-circle"></i> 1 dedicated staff member</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Basic sensory bins</li>
+                    </ul>
+                    <a href="#inquire" class="btn btn-outline btn-full" style="margin-top: auto;">Inquire</a>
+                </div>
+
+                <div class="card pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <h3>Deluxe Package</h3>
+                    <p>The full MiniMinds experience</p>
+                    <div class="price" style="color: var(--color-accent);">$550</div>
+                    <ul class="feature-list">
+                        <li><i class="ph-fill ph-check-circle"></i> 2 hours of private play</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Up to 15 children</li>
+                        <li><i class="ph-fill ph-check-circle"></i> 2 dedicated staff members</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Themed art activity</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Private party room for cake</li>
+                    </ul>
+                    <a href="#inquire" class="btn btn-primary btn-full" style="margin-top: auto;">Inquire</a>
+                </div>
+
+                <div class="card pricing-card">
+                    <h3>Premium VIP</h3>
+                    <p>Zero stress for parents</p>
+                    <div class="price">$850</div>
+                    <ul class="feature-list">
+                        <li><i class="ph-fill ph-check-circle"></i> 2.5 hours of private play</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Up to 25 children</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Custom themed sensory bins</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Pizza, cake, and favor bags included</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Professional photos</li>
+                    </ul>
+                    <a href="#inquire" class="btn btn-outline btn-full" style="margin-top: auto;">Inquire</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="container band">
+            <div class="section-header">
+                <h2>Party Gallery</h2>
+                <p class="lead-text">From 'Under the Sea' to 'Dino Dig'</p>
+            </div>
+            <div class="grid grid-3">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=600&q=80"
+                    alt="Balloons">
+                <img src="https://images.unsplash.com/photo-1558066542-a8fbbd3ef7ff?auto=format&fit=crop&w=600&q=80"
+                    alt="Messy play">
+                <img src="https://images.unsplash.com/photo-1602621946849-0df84b81cb13?auto=format&fit=crop&w=600&q=80"
+                    alt="Cake">
+            </div>
+        </section>
+
+        <!-- Inquiry Form & FAQ Grid -->
+        <section id="inquire" class="container" style="padding-top: 80px;">
+            <div class="grid grid-2">
+                <!-- Form -->
+                <div>
+                    <h2>Book Your Party</h2>
+                    <p class="lead-text" style="margin-bottom: 32px;">Fill out the form to request a date. We'll get
+                        back to you within 24 hours.</p>
+
+                    <form class="needs-validation form-panel" novalidate
+                        action="https://formspree.io/f/placeholder" method="POST">
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label class="field-label" for="party-parent">Parent name</label>
+                                <input id="party-parent" name="parent" type="text" class="form-control" required
+                                    autocomplete="name">
+                                <div class="error-message">Name is required</div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="party-email">Email</label>
+                                <input id="party-email" name="email" type="email" class="form-control" required
+                                    autocomplete="email">
+                                <div class="error-message">Valid email is required</div>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label class="field-label" for="party-phone">Phone</label>
+                                <input id="party-phone" name="phone" type="tel" class="form-control" required
+                                    autocomplete="tel">
+                                <div class="error-message">Phone is required</div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="party-child">Child&rsquo;s name &amp; age</label>
+                                <input id="party-child" name="child" type="text" class="form-control" required
+                                    placeholder="e.g. Leo, turning 3">
+                                <div class="error-message">Required</div>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label class="field-label" for="party-date">Preferred date</label>
+                                <input id="party-date" name="date" type="date" class="form-control" required>
+                                <div class="error-message">Date is required</div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="party-guests">Guests (kids)</label>
+                                <input id="party-guests" name="guests" type="number" class="form-control" min="1"
+                                    max="30" placeholder="12" required>
+                                <div class="error-message">Guest count is required</div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="party-package">Package</label>
+                            <select id="party-package" name="package" class="form-control" required>
+                                <option value="">Select a package&hellip;</option>
+                                <option value="basic">Basic &mdash; $350</option>
+                                <option value="deluxe">Deluxe &mdash; $550</option>
+                                <option value="premium">Premium VIP &mdash; $850</option>
+                            </select>
+                            <div class="error-message">Package selection is required</div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="party-notes">Theme ideas &amp; requests <span
+                                    style="text-transform: none; letter-spacing: 0;">(optional)</span></label>
+                            <textarea id="party-notes" name="notes" class="form-control"
+                                placeholder="Allergies, favourite colours, dinosaurs&hellip;"></textarea>
+                        </div>
+
+                        <div class="form-foot">
+                            <button type="submit" class="btn btn-primary">Send inquiry <i
+                                    class="ph ph-arrow-right"></i></button>
+                            <p>We reply within 24 hours. No deposit taken yet.</p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- FAQs -->
+                <div>
+                    <h2>Frequently Asked Questions</h2>
+                    <p class="lead-text" style="margin-bottom: 32px;">Everything you need to know about celebrating
+                        here.</p>
+
+                    <details>
+                        <summary>Is a deposit required?</summary>
+                        <p>Yes, we require a 50% non-refundable deposit to secure your date and time slot. The balance
+                            is due on the day of the party.</p>
+                    </details>
+
+                    <details>
+                        <summary>Can we bring our own food and cake?</summary>
+                        <p>For Basic and Deluxe packages, you are welcome to bring your own cake and nut-free snacks.
+                            The Premium VIP package includes all food and cake.</p>
+                    </details>
+
+                    <details>
+                        <summary>What is your cancellation policy?</summary>
+                        <p>Parties can be rescheduled up to 14 days before the event without penalty. Cancellations
+                            within 14 days will forfeit the deposit.</p>
+                    </details>
+
+                    <details>
+                        <summary>Are parents expected to stay?</summary>
+                        <p>Yes, MiniMinds is a stay-and-play facility. For birthday parties, we require at least one
+                            parent per 5 children to remain on site.</p>
+                    </details>
+
+                    <details>
+                        <summary>What should the kids wear?</summary>
+                        <p>Play clothes that can get messy! While our paints are washable and smocks are provided,
+                            sensory play can be wonderfully messy.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Disable past dates for party picker
+        const dateInput = document.getElementById('party-date');
+        if (dateInput) {
+            dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMinds | Blog</title>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="sessions-passes.html" class="nav-link">Sessions & Passes</a>
+                <a href="birthday-parties.html" class="nav-link">Birthday Parties</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL" title="Toggle Right-to-Left">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+                <div class="desktop-auth">
+                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger" aria-label="Menu"><i class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay"></div>
+    <div class="mobile-drawer">
+        <div class="drawer-header">
+            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
+            <button class="drawer-close"><i class="ph ph-x"></i></button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="sessions-passes.html" class="mobile-nav-link">Sessions & Passes</a>
+            <a href="contact.html" class="mobile-nav-link">Contact</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+        </nav>
+    </div>
+
+    <main class="page-main">
+        
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-notebook"></i> Journal</span>
+                <h1>The MiniMinds Journal</h1>
+                <p class="lead-text">Tips on sensory play, child development, and news about our latest events.</p>
+            </div>
+
+            <!-- Categories -->
+            <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap;">
+                <button class="btn btn-primary">All Posts</button>
+                <button class="btn btn-outline">Sensory Play Tips</button>
+                <button class="btn btn-outline">Child Development</button>
+                <button class="btn btn-outline">Events</button>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-3">
+                <a href="blog-single.html" class="card" style="padding: 0; overflow: hidden; text-decoration: none; align-items: flex-start; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80" alt="Messy play at home" style="border-radius: 0; height: 200px; width: 100%; object-fit: cover;">
+                    <div style="padding: 24px;">
+                        <span style="color: var(--color-primary); font-size: var(--size-caption); font-weight: var(--weight-bold-inline); text-transform: uppercase;">Sensory Play Tips</span>
+                        <h3 style="margin-top: 8px; margin-bottom: 8px; font-size: 1.5rem;">5 Ways to Bring Sensory Play Home (Without Ruining Your Carpets)</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem;">Simple, low-mess setups you can recreate in your kitchen or bathtub...</p>
+                    </div>
+                </a>
+
+                <a href="blog-single.html" class="card" style="padding: 0; overflow: hidden; text-decoration: none; align-items: flex-start; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Child Development" style="border-radius: 0; height: 200px; width: 100%; object-fit: cover;">
+                    <div style="padding: 24px;">
+                        <span style="color: var(--color-secondary); font-size: var(--size-caption); font-weight: var(--weight-bold-inline); text-transform: uppercase;">Child Development</span>
+                        <h3 style="margin-top: 8px; margin-bottom: 8px; font-size: 1.5rem;">Why Crossing the Midline Matters for Toddlers</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem;">It's more than just reaching for a toy. Learn how physical play builds brain bridges...</p>
+                    </div>
+                </a>
+
+                <a href="blog-single.html" class="card" style="padding: 0; overflow: hidden; text-decoration: none; align-items: flex-start; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=600&q=80" alt="Event" style="border-radius: 0; height: 200px; width: 100%; object-fit: cover;">
+                    <div style="padding: 24px;">
+                        <span style="color: var(--color-accent); font-size: var(--size-caption); font-weight: var(--weight-bold-inline); text-transform: uppercase;">Events</span>
+                        <h3 style="margin-top: 8px; margin-bottom: 8px; font-size: 1.5rem;">Announcing: The Spooky Sensory Halloween Party</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem;">Pumpkin guts, glow-in-the-dark slime, and spooky shadow puppets. Book your spot...</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-outline">Load More</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

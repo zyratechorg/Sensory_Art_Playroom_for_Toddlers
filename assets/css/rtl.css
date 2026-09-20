@@ -1,0 +1,107 @@
+/* ==========================================================================
+   MINIMINDS RTL STYLESHEET
+   Overrides for Right-to-Left languages (Arabic, Hebrew)
+   ========================================================================== */
+
+/* Apply logical properties overrides where necessary */
+[dir="rtl"] {
+  /* Text Direction */
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="rtl"] .section-header,
+[dir="rtl"] .card,
+[dir="rtl"] .auth-divider,
+[dir="rtl"] .auth-card {
+  text-align: center; /* keep centered sections centered */
+}
+
+/* Forms */
+[dir="rtl"] .form-group {
+  text-align: right;
+}
+
+[dir="rtl"] .auth-divider::before { margin-right: 0; margin-left: 10px; }
+[dir="rtl"] .auth-divider::after { margin-left: 0; margin-right: 10px; }
+
+/* Navbar / Drawer */
+[dir="rtl"] .mobile-drawer {
+  right: auto;
+  left: -100%;
+  border-left: none;
+  border-right: 1px solid var(--color-border);
+}
+
+[dir="rtl"] .mobile-drawer.open {
+  left: 0;
+  right: auto;
+}
+
+[dir="rtl"] .drawer-header {
+  flex-direction: row-reverse;
+}
+
+/* Icons within buttons and lists */
+[dir="rtl"] .btn i,
+[dir="rtl"] .feature-list i {
+  margin-right: 0;
+  margin-left: 8px; /* Reverse gap spacing */
+}
+
+/* Specific elements mirroring */
+[dir="rtl"] .blob-1 {
+  right: auto;
+  left: -100px;
+}
+
+[dir="rtl"] .blob-2 {
+  left: auto;
+  right: -50px;
+}
+
+/* Hero image swap */
+@media (min-width: 1025px) {
+  [dir="rtl"] .hero-image {
+    right: auto;
+    left: 5%;
+  }
+}
+
+/* Mobile drawer link hover indent mirrors */
+[dir="rtl"] .mobile-nav-link:hover {
+  padding-left: 16px;
+  padding-right: 22px;
+}
+
+/* Interactive modules */
+[dir="rtl"] .studio-panel,
+[dir="rtl"] .planner-step,
+[dir="rtl"] .option-card,
+[dir="rtl"] .feature-list,
+[dir="rtl"] .summary-note {
+  text-align: right;
+}
+
+[dir="rtl"] .option-card { align-items: flex-end; }
+
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+
+/* Eyebrow padding flips (it is asymmetric for the leading icon) */
+[dir="rtl"] .eyebrow { padding: 7px 12px 7px 16px; }
+
+/* Auth pages */
+[dir="rtl"] .field,
+[dir="rtl"] .field-label,
+[dir="rtl"] .auth-meta,
+[dir="rtl"] .auth-terms {
+  text-align: right;
+}
+
+/* The hover underline must grow from the right in RTL */
+[dir="rtl"] .link-brand { background-position: 100% 100%; }
+
+[dir="rtl"] .auth-back:hover i { transform: translateX(3px); }
+
+/* Toggle RTL Button - inherits .icon-btn styling from the core sheet */
+.rtl-toggle { cursor: pointer; }

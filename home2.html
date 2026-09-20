@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMinds | Home 2 (Alternative Layout)</title>
+    <meta name="description" content="MiniMinds sensory art playroom - alternative homepage layout with an interactive visit planner.">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <style>
+      /* Home 2 hero: full-bleed photograph behind a glass headline card */
+      .hero-photo {
+        position: relative;
+        min-height: 92vh;
+        isolation: isolate;
+      }
+
+      .hero-photo::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image: url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=80');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(180deg, rgba(20, 13, 25, 0.55) 0%, rgba(20, 13, 25, 0.35) 45%, rgba(20, 13, 25, 0.72) 100%),
+          radial-gradient(60rem 40rem at 20% 10%, rgba(238, 107, 59, 0.28), transparent 60%);
+      }
+
+      .hero-glass {
+        background-color: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: saturate(180%) blur(22px);
+        backdrop-filter: saturate(180%) blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: var(--radius-xl);
+        padding: clamp(32px, 5vw, 60px);
+        box-shadow: var(--shadow-xl);
+        color: #fff;
+      }
+
+      .hero-glass h1 { color: #fff; }
+      .hero-glass .lead-text { color: rgba(255, 255, 255, 0.88); }
+
+      /* Smooth word rotator - replaces the old stepped typewriter */
+      .rotator {
+        display: inline-grid;
+        vertical-align: bottom;
+        text-align: left;
+      }
+
+      .rotator > span {
+        grid-area: 1 / 1;
+        opacity: 0;
+        transform: translateY(0.35em);
+        transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+        background: linear-gradient(135deg, #FFC48C, #F09CC0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .rotator > span.is-active { opacity: 1; transform: none; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar (Identical) -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home2.html" class="nav-link active">Home 2</a>
+                <a href="sessions-passes.html" class="nav-link">Sessions &amp; Passes</a>
+                <a href="birthday-parties.html" class="nav-link">Birthday Parties</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL" title="Toggle Right-to-Left">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+                <div class="desktop-auth">
+                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger" aria-label="Menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer (Identical) -->
+    <div class="drawer-overlay"></div>
+    <div class="mobile-drawer">
+        <div class="drawer-header">
+            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
+            <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="sessions-passes.html" class="mobile-nav-link">Sessions &amp; Passes</a>
+            <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
+            <a href="facilities.html" class="mobile-nav-link">Facilities</a>
+            <a href="contact.html" class="mobile-nav-link">Contact</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="login.html" class="mobile-nav-link">Login</a>
+        </nav>
+        <div class="mobile-actions">
+            <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+            <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero: full-bleed photo, centred glass card -->
+        <section class="hero hero-centered hero-photo">
+            <div class="container">
+                <div class="hero-content hero-glass">
+                    <span class="eyebrow on-dark reveal"><i class="ph-fill ph-sparkle"></i> Playville &middot; Ages 0&ndash;4</span>
+                    <h1 class="reveal delay-1">
+                        Ready to
+                        <span class="rotator">
+                            <span class="is-active">Paint.</span>
+                            <span aria-hidden="true">Splash.</span>
+                            <span aria-hidden="true">Discover.</span>
+                            <span aria-hidden="true">Play.</span>
+                        </span>
+                    </h1>
+                    <p class="lead-text reveal delay-2">The premier tactile playroom designed for toddler development and uninhibited joy.</p>
+                    <div class="flex flex-wrap justify-center gap-2 reveal delay-3" style="margin-top: 32px;">
+                        <a href="#planner" class="btn btn-primary btn-lg">Plan your visit <i class="ph ph-arrow-down"></i></a>
+                        <a href="birthday-parties.html" class="btn btn-lg" style="background: rgba(255,255,255,0.16); color:#fff; border-color: rgba(255,255,255,0.32);">Plan a party</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlight cards -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow reveal"><i class="ph-fill ph-seal-check"></i> Why MiniMinds</span>
+                <h2 class="reveal delay-1">Built around your little one</h2>
+                <p class="lead-text reveal delay-2">Three things every parent asks about before their first visit.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card reveal delay-1">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=720&h=450&q=80"
+                            alt="A toddler exploring the playroom" loading="lazy">
+                    </div>
+                    <div class="card-icon coral"><i class="ph-fill ph-baby"></i></div>
+                    <h3>Ages 0&ndash;4</h3>
+                    <p>Designed exclusively for the early developmental years, room by room.</p>
+                </div>
+                <div class="card reveal delay-2">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=720&h=450&q=80"
+                            alt="Taste-safe paints laid out for messy play" loading="lazy">
+                    </div>
+                    <div class="card-icon"><i class="ph-fill ph-drop"></i></div>
+                    <h3>Taste-Safe</h3>
+                    <p>Edible paints and non-toxic materials for genuinely worry-free play.</p>
+                </div>
+                <div class="card reveal delay-3">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=720&h=450&q=80"
+                            alt="Parent and child arriving for a booked session" loading="lazy">
+                    </div>
+                    <div class="card-icon pink"><i class="ph-fill ph-calendar-check"></i></div>
+                    <h3>Easy Booking</h3>
+                    <p>Manage passes and slots effortlessly in the parent portal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             INTERACTIVE: Visit Planner
+             ============================================================ -->
+        <section class="container" id="planner">
+            <div class="section-header">
+                <span class="eyebrow reveal"><i class="ph-fill ph-cursor-click"></i> Interactive</span>
+                <h2 class="reveal delay-1">Build your perfect visit</h2>
+                <p class="lead-text reveal delay-2">Tap through the four steps and watch your session take shape &mdash; price, pacing, and all.</p>
+            </div>
+
+            <div class="planner reveal delay-2" data-planner>
+                <!-- Steps -->
+                <div class="planner-steps">
+
+                    <div class="planner-step">
+                        <div class="planner-step-head">
+                            <span class="planner-step-num">1</span>
+                            <h4>How old is your little one?</h4>
+                        </div>
+                        <div class="option-grid">
+                            <button class="option-card" type="button" data-age="0-12m" data-label="0&ndash;12 months" aria-pressed="false">
+                                <strong>0&ndash;12 months</strong>
+                                <small>Floor play &amp; soft light</small>
+                            </button>
+                            <button class="option-card" type="button" data-age="1-2y" data-label="1&ndash;2 years" data-default aria-pressed="false">
+                                <strong>1&ndash;2 years</strong>
+                                <small>Cruising &amp; grabbing</small>
+                            </button>
+                            <button class="option-card" type="button" data-age="2-3y" data-label="2&ndash;3 years" aria-pressed="false">
+                                <strong>2&ndash;3 years</strong>
+                                <small>Full-body messy play</small>
+                            </button>
+                            <button class="option-card" type="button" data-age="3-4y" data-label="3&ndash;4 years" aria-pressed="false">
+                                <strong>3&ndash;4 years</strong>
+                                <small>Projects &amp; storytelling</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="planner-step">
+                        <div class="planner-step-head">
+                            <span class="planner-step-num">2</span>
+                            <h4>Which zones shall we open?</h4>
+                        </div>
+                        <div class="option-grid">
+                            <button class="option-card" type="button" data-zone="art" data-label="Messy Art" data-price="6" data-default aria-pressed="false">
+                                <strong>Messy Art Studio</strong>
+                                <small>+$6 &middot; edible paints</small>
+                            </button>
+                            <button class="option-card" type="button" data-zone="light" data-label="Light &amp; Sound" data-price="5" aria-pressed="false">
+                                <strong>Light &amp; Sound</strong>
+                                <small>+$5 &middot; calm &amp; glowing</small>
+                            </button>
+                            <button class="option-card" type="button" data-zone="texture" data-label="Textures" data-price="4" aria-pressed="false">
+                                <strong>Textures &amp; Ball Pit</strong>
+                                <small>+$4 &middot; tactile trail</small>
+                            </button>
+                            <button class="option-card" type="button" data-zone="water" data-label="Water Table" data-price="5" aria-pressed="false">
+                                <strong>Warm Water Table</strong>
+                                <small>+$5 &middot; towels included</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="planner-step">
+                        <div class="planner-step-head">
+                            <span class="planner-step-num">3</span>
+                            <h4>How long are you staying?</h4>
+                        </div>
+                        <div class="option-grid">
+                            <button class="option-card" type="button" data-length="45" data-multiplier="0.8" data-label="45 minutes" aria-pressed="false">
+                                <strong>45 minutes</strong>
+                                <small>Taster session</small>
+                            </button>
+                            <button class="option-card" type="button" data-length="60" data-multiplier="1" data-label="1 hour" data-default aria-pressed="false">
+                                <strong>1 hour</strong>
+                                <small>Most popular</small>
+                            </button>
+                            <button class="option-card" type="button" data-length="90" data-multiplier="1.4" data-label="90 minutes" aria-pressed="false">
+                                <strong>90 minutes</strong>
+                                <small>Unhurried &amp; full</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="planner-step">
+                        <div class="planner-step-head">
+                            <span class="planner-step-num">4</span>
+                            <h4>Anything to add?</h4>
+                        </div>
+                        <div class="option-grid">
+                            <button class="option-card" type="button" data-extra="photos" data-label="Photo pack" data-price="12" aria-pressed="false">
+                                <strong>Photo pack</strong>
+                                <small>+$12 &middot; 10 edited shots</small>
+                            </button>
+                            <button class="option-card" type="button" data-extra="smock" data-label="Keepsake smock" data-price="9" aria-pressed="false">
+                                <strong>Keepsake smock</strong>
+                                <small>+$9 &middot; take it home</small>
+                            </button>
+                            <button class="option-card" type="button" data-extra="quiet" data-label="Low-sensory hour" data-price="0" aria-pressed="false">
+                                <strong>Low-sensory hour</strong>
+                                <small>Free &middot; dimmed &amp; quiet</small>
+                            </button>
+                            <button class="option-card" type="button" data-extra="snack" data-label="Snack &amp; sip" data-price="7" aria-pressed="false">
+                                <strong>Snack &amp; sip</strong>
+                                <small>+$7 &middot; allergen-aware</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live summary -->
+                <aside class="planner-summary">
+                    <span class="eyebrow on-dark"><i class="ph-fill ph-receipt"></i> Your visit</span>
+                    <h3>Session summary</h3>
+
+                    <dl style="margin-top: 20px;">
+                        <div class="summary-line"><dt>Age group</dt><dd data-out-age>&mdash;</dd></div>
+                        <div class="summary-line"><dt>Zones</dt><dd data-out-zones>&mdash;</dd></div>
+                        <div class="summary-line"><dt>Length</dt><dd data-out-length>&mdash;</dd></div>
+                        <div class="summary-line"><dt>Add-ons</dt><dd data-out-extras>None</dd></div>
+                    </dl>
+
+                    <div class="summary-total">
+                        <span>Estimated total</span>
+                        <span class="summary-price" data-out-price>$30</span>
+                    </div>
+
+                    <div class="meter">
+                        <div class="meter-head">
+                            <span>Sensory load</span>
+                            <strong data-out-meter-label>Gentle</strong>
+                        </div>
+                        <div class="meter-track"><div class="meter-fill" data-out-meter></div></div>
+                    </div>
+
+                    <div class="summary-note">
+                        <i class="ph-fill ph-info"></i>
+                        <span data-out-note>Choose a zone or two and we will map out the perfect route through the playroom.</span>
+                    </div>
+
+                    <a href="sessions-passes.html" class="btn btn-primary btn-full">Reserve this session <i class="ph ph-arrow-right"></i></a>
+                    <p style="font-size: var(--size-caption); color: rgba(237,231,242,0.55); text-align: center; margin-top: 12px;">Indicative pricing. Confirmed at checkout.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Gallery / Zones -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow reveal"><i class="ph-fill ph-images"></i> Inside</span>
+                <h2 class="reveal delay-1">Our sensory zones</h2>
+                <p class="lead-text reveal delay-2">Two distinct rooms, each set up for a different kind of play &mdash;
+                    move between them at whatever pace suits your child on the day.</p>
+            </div>
+            <div class="grid grid-2">
+                <div class="tile reveal delay-1">
+                    <div class="tile-media">
+                        <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=900&h=560&q=80"
+                            alt="Messy art zone" loading="lazy">
+                    </div>
+                    <div class="tile-caption">
+                        <h3>Messy Art</h3>
+                        <p>Edible paint, giant canvases, and absolutely no rules about staying inside the lines.</p>
+                    </div>
+                </div>
+                <div class="tile reveal delay-2">
+                    <div class="tile-media">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&h=560&q=80"
+                            alt="Tactile play zone" loading="lazy">
+                    </div>
+                    <div class="tile-caption">
+                        <h3>Tactile Play</h3>
+                        <p>A trail of textures from silk to sand, ending in the padded ball pit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="container" id="gallery">
+            <div class="section-header">
+                <span class="eyebrow reveal"><i class="ph-fill ph-camera"></i> Gallery</span>
+                <h2 class="reveal delay-1">A morning at MiniMinds</h2>
+                <p class="lead-text reveal delay-2">Paint-covered hands, quiet corners, and a lot of very proud faces.</p>
+            </div>
+
+            <div class="gallery reveal delay-2">
+                <figure class="gallery-item gallery-item--feature">
+                    <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=900&h=700&q=80"
+                        alt="Toddler covered in bright paint at the art table" loading="lazy">
+                    <figcaption>First finger-paint of the day</figcaption>
+                </figure>
+                <figure class="gallery-item gallery-item--tall">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=560&h=800&q=80"
+                        alt="Soft glowing orbs in the light and sound room" loading="lazy">
+                    <figcaption>The light room at low-sensory hour</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=520&h=400&q=80"
+                        alt="Child reaching into a sensory bin" loading="lazy">
+                    <figcaption>Textures bin</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=520&h=400&q=80"
+                        alt="Toddler building with soft blocks" loading="lazy">
+                    <figcaption>Gross motor corner</figcaption>
+                </figure>
+                <figure class="gallery-item gallery-item--wide">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=900&h=420&q=80"
+                        alt="Children painting together at a low table" loading="lazy">
+                    <figcaption>Group session, capped at eight</figcaption>
+                </figure>
+                <figure class="gallery-item gallery-item--wide">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=900&h=420&q=80"
+                        alt="Quiet corner with cushions and soft lighting" loading="lazy">
+                    <figcaption>Quiet corner for a reset</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow reveal"><i class="ph-fill ph-chat-teardrop-text"></i> Reviews</span>
+                <h2 class="reveal delay-1">What parents tell us after</h2>
+                <p class="lead-text reveal delay-2">Unedited notes from the feedback cards by the door.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card testimonial reveal delay-1">
+                    <div class="testimonial-stars" aria-label="Rated 5 out of 5">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p>&ldquo;I booked the low-sensory hour on a whim and my son lasted the whole ninety minutes. That
+                        has never happened anywhere else.&rdquo;</p>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar"
+                            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=140&h=140&q=80"
+                            alt="" loading="lazy">
+                        <div>
+                            <strong style="color: var(--color-primary);">Priya N.</strong>
+                            <span>Mum of one</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card testimonial reveal delay-2">
+                    <div class="testimonial-stars" aria-label="Rated 5 out of 5">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p>&ldquo;Two under three and I still got to drink a coffee sitting down. The staff genuinely watch
+                        the room instead of watching the clock.&rdquo;</p>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar"
+                            src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=140&h=140&q=80"
+                            alt="" loading="lazy">
+                        <div>
+                            <strong style="color: var(--color-secondary);">Tom &amp; Aoife B.</strong>
+                            <span>Parents of two</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card testimonial reveal delay-3">
+                    <div class="testimonial-stars" aria-label="Rated 5 out of 5">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p>&ldquo;Our occupational therapist suggested we try it. Six weeks on, the water table is the
+                        highlight of her fortnight.&rdquo;</p>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar"
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=140&h=140&q=80"
+                            alt="" loading="lazy">
+                        <div>
+                            <strong style="color: var(--color-accent);">Danielle O.</strong>
+                            <span>Mum of two</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="container" style="padding-top: 0;">
+            <div class="cta-banner reveal">
+                <span class="eyebrow on-dark"><i class="ph-fill ph-ticket"></i> Drop-in or pass</span>
+                <h2>Your first session is a gentle one</h2>
+                <p class="lead-text">We keep the first visit unhurried so your toddler can settle in at their own speed.</p>
+                <a href="sessions-passes.html" class="btn btn-light btn-lg">See passes &amp; pricing</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Identical) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+                    <p>A safe, tactile, and joy-filled sensory art space designed exclusively for toddlers.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="sessions-passes.html">Sessions &amp; Passes</a></li>
+                        <li><a href="birthday-parties.html">Birthday Parties</a></li>
+                        <li><a href="facilities.html">Our Facilities</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Visit Us</h4>
+                    <ul class="footer-links" style="color: var(--color-text-muted);">
+                        <li style="margin-bottom: 10px;"><i class="ph ph-map-pin"></i> 123 Sensory Lane, Playville</li>
+                        <li><i class="ph ph-phone"></i> (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+      // Hero word rotator
+      (function () {
+        const words = document.querySelectorAll('.rotator > span');
+        if (words.length < 2) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let i = 0;
+        setInterval(function () {
+          words[i].classList.remove('is-active');
+          i = (i + 1) % words.length;
+          words[i].classList.add('is-active');
+        }, 2600);
+      })();
+    </script>
+</body>
+</html>
