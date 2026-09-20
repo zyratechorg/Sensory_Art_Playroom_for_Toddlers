@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F98A4E"/>
+      <stop offset="50%" stop-color="#EE6B3B"/>
+      <stop offset="100%" stop-color="#E77FA8"/>
+    </linearGradient>
+    <filter id="badgeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#EE6B3B" flood-opacity="0.35"/>
+    </filter>
+    <filter id="paletteShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1A1020" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle App Badge -->
+  <rect width="256" height="256" rx="64" fill="url(#mmGrad)" filter="url(#badgeShadow)"/>
+
+  <!-- Palette Group centered -->
+  <g transform="translate(128, 128) scale(0.76) translate(-128, -128)" filter="url(#paletteShadow)">
+    <!-- Main Palette Body -->
+    <path d="M216.5,103.8a87.9,87.9,0,0,0-58.8-77.9,90.2,90.2,0,0,0-89.9,19.8A88,88,0,0,0,40.1,170.4a40,40,0,0,0,39.9,37.6h7.5a16,16,0,0,1,16,16,8,8,0,0,0,8,8,89.5,89.5,0,0,0,32.2-6,88.1,88.1,0,0,0,56.8-70.2A88.4,88.4,0,0,0,216.5,103.8Z"
+          fill="#FFFFFF"/>
+
+    <!-- Thumb Hole -->
+    <circle cx="168" cy="154" r="14" fill="url(#mmGrad)"/>
+
+    <!-- Sensory Paint Droplets (Toddler Sensory Art Palette) -->
+    <!-- Deep Lagoon Teal -->
+    <circle cx="82" cy="116" r="14" fill="#1E9FB3"/>
+    
+    <!-- Sunshine Gold -->
+    <circle cx="118" cy="74" r="14" fill="#FFC344"/>
+    
+    <!-- Berry Blossom Pink -->
+    <circle cx="164" cy="84" r="14" fill="#E77FA8"/>
+
+    <!-- Vibrant Tangerine Splash -->
+    <circle cx="118" cy="156" r="11" fill="#EE6B3B"/>
+  </g>
+</svg>

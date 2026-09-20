@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniMinds | Our Facilities</title>
-    
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
 </head>
+
 <body>
-    
+
     <header class="header">
         <div class="container nav-container">
             <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
@@ -28,7 +33,8 @@
                     <i class="ph ph-arrows-left-right"></i>
                 </button>
                 <div class="desktop-auth">
-                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i
+                            class="ph ph-moon"></i></button>
                     <a href="login.html" class="btn btn-primary">Login</a>
                 </div>
                 <button class="hamburger" aria-label="Menu"><i class="ph ph-list"></i></button>
@@ -36,48 +42,74 @@
         </div>
     </header>
 
+    <!-- Mobile Drawer -->
     <div class="drawer-overlay"></div>
     <div class="mobile-drawer">
         <div class="drawer-header">
-            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
-            <button class="drawer-close"><i class="ph ph-x"></i></button>
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <button class="drawer-close" aria-label="Close Menu">
+                <i class="ph ph-x"></i>
+            </button>
         </div>
         <nav class="mobile-nav-links">
             <a href="index.html" class="mobile-nav-link">Home</a>
-            <a href="sessions-passes.html" class="mobile-nav-link">Sessions & Passes</a>
-            <a href="facilities.html" class="mobile-nav-link">Facilities</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="sessions-passes.html" class="mobile-nav-link">Sessions &amp; Passes</a>
+            <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
+            <a href="facilities.html" class="mobile-nav-link active" aria-current="page">Facilities</a>
             <a href="contact.html" class="mobile-nav-link">Contact</a>
             <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
         </nav>
+        <a href="login.html" class="btn btn-primary drawer-login"><i class="ph ph-sign-in"></i> Login</a>
+        <div class="mobile-actions">
+            <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon"></i>
+            </button>
+            <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                <i class="ph ph-arrows-left-right"></i>
+            </button>
+        </div>
     </div>
 
     <main class="page-main">
-        
+
         <section class="container">
             <div class="section-header">
                 <span class="eyebrow"><i class="ph-fill ph-buildings"></i> Facilities</span>
                 <h1>Our Space</h1>
-                <p class="lead-text">Purpose-built for little hands, big imaginations, and absolute peace of mind for parents.</p>
+                <p class="lead-text">Purpose-built for little hands, big imaginations, and absolute peace of mind for
+                    parents.</p>
             </div>
 
             <!-- Zone Breakdown -->
-            <div class="grid grid-2" style="gap: 40px; margin-bottom: 80px; align-items: center;">
-                <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=800&q=80" alt="Messy Art Studio">
-                <div>
-                    <h2 style="color: var(--color-primary);">Messy Art Studio</h2>
-                    <p>Designed for absolute freedom. Edible paints, giant floor canvases, and soft foam blocks let children explore color and texture without limits. The floors are fully padded and completely wipeable.</p>
+            <div class="zone-rows">
+                <div class="zone-row">
+                    <img src="assets/images/facility-messy-art-studio.jpg" alt="Messy Art Studio">
+                    <div class="zone-copy">
+                        <h2 style="color: var(--color-primary);">Messy Art Studio</h2>
+                        <p>Designed for absolute freedom. Edible paints, giant floor canvases, and soft foam blocks let
+                            children explore color and texture without limits. The floors are fully padded and completely
+                            wipeable.</p>
+                    </div>
                 </div>
 
-                <div style="order: 2;">
-                    <h2 style="color: var(--color-secondary);">Light & Sound Room</h2>
-                    <p>A calming oasis focused on visual tracking and gentle auditory stimulation. Soft glowing orbs, projected water ripples, and soothing chimes create a magical, low-stimulation environment perfect for wind-down time.</p>
+                <div class="zone-row zone-row-flip">
+                    <img src="assets/images/facility-light-sound-room.jpg" alt="Light Room">
+                    <div class="zone-copy">
+                        <h2 style="color: var(--color-secondary);">Light &amp; Sound Room</h2>
+                        <p>A calming oasis focused on visual tracking and gentle auditory stimulation. Soft glowing orbs,
+                            projected water ripples, and soothing chimes create a magical, low-stimulation environment
+                            perfect for wind-down time.</p>
+                    </div>
                 </div>
-                <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=800&q=80" alt="Light Room" style="order: 1;">
-                
-                <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80" alt="Tactile Play">
-                <div>
-                    <h2 style="color: var(--color-accent);">Tactile Discovery & Ball Pit</h2>
-                    <p>A multi-textured landscape featuring smooth stones (choke-safe), soft silks, and bumpy pathways leading to our famous hygienic ball pit. Builds gross motor skills and spatial awareness.</p>
+
+                <div class="zone-row">
+                    <img src="assets/images/facility-tactile-discovery-ballpit.jpg" alt="Tactile Play">
+                    <div class="zone-copy">
+                        <h2 style="color: var(--color-accent);">Tactile Discovery &amp; Ball Pit</h2>
+                        <p>A multi-textured landscape featuring smooth stones (choke-safe), soft silks, and bumpy pathways
+                            leading to our famous hygienic ball pit. Builds gross motor skills and spatial awareness.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -88,8 +120,10 @@
                 <h2>Designed for Peace of Mind</h2>
             </div>
             <div class="grid grid-3">
-                <div class="card" style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
-                    <i class="ph-fill ph-first-aid" style="font-size: 3rem; color: var(--color-primary); margin-bottom: 16px;"></i>
+                <div class="card"
+                    style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
+                    <i class="ph-fill ph-first-aid"
+                        style="font-size: 3rem; color: var(--color-primary); margin-bottom: 16px;"></i>
                     <h4>Hygiene Standards</h4>
                     <ul style="text-align: left; font-size: var(--size-caption);">
                         <li style="margin-bottom: 8px;">• Hospital-grade sanitization between all sessions</li>
@@ -97,8 +131,10 @@
                         <li>• Socks required in all play areas</li>
                     </ul>
                 </div>
-                <div class="card" style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
-                    <i class="ph-fill ph-baby-carriage" style="font-size: 3rem; color: var(--color-secondary); margin-bottom: 16px;"></i>
+                <div class="card"
+                    style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
+                    <i class="ph-fill ph-baby-carriage"
+                        style="font-size: 3rem; color: var(--color-secondary); margin-bottom: 16px;"></i>
                     <h4>Accessibility</h4>
                     <ul style="text-align: left; font-size: var(--size-caption);">
                         <li style="margin-bottom: 8px;">• Dedicated indoor stroller parking</li>
@@ -106,8 +142,10 @@
                         <li>• Quiet nursing area with comfortable seating</li>
                     </ul>
                 </div>
-                <div class="card" style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
-                    <i class="ph-fill ph-users-three" style="font-size: 3rem; color: var(--color-accent); margin-bottom: 16px;"></i>
+                <div class="card"
+                    style="box-shadow: none; border: 1px solid var(--color-border); background: var(--color-surface);">
+                    <i class="ph-fill ph-users-three"
+                        style="font-size: 3rem; color: var(--color-accent); margin-bottom: 16px;"></i>
                     <h4>Supervision</h4>
                     <ul style="text-align: left; font-size: var(--size-caption);">
                         <li style="margin-bottom: 8px;">• 1:5 staff-to-child ratio for assistance</li>
@@ -126,17 +164,20 @@
             </div>
             <div class="grid grid-3">
                 <div style="text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&h=400&q=80" class="avatar-round" style="margin: 0 auto 16px; width: 200px; height: 200px;">
+                    <img src="assets/images/staff-avatar-emma-l.jpg" class="avatar-round"
+                        style="margin: 0 auto 16px; width: 200px; height: 200px;">
                     <h4 style="margin-bottom: 4px;">Emma L.</h4>
                     <p style="color: var(--color-primary); font-size: var(--size-caption);">Lead Art Facilitator</p>
                 </div>
                 <div style="text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&h=400&q=80" class="avatar-round" style="margin: 0 auto 16px; width: 200px; height: 200px;">
+                    <img src="assets/images/staff-avatar-sarah-j.jpg" class="avatar-round"
+                        style="margin: 0 auto 16px; width: 200px; height: 200px;">
                     <h4 style="margin-bottom: 4px;">Sarah J.</h4>
                     <p style="color: var(--color-secondary); font-size: var(--size-caption);">Sensory Specialist</p>
                 </div>
                 <div style="text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=400&h=400&q=80" class="avatar-round" style="margin: 0 auto 16px; width: 200px; height: 200px;">
+                    <img src="assets/images/staff-avatar-david-k.jpg" class="avatar-round"
+                        style="margin: 0 auto 16px; width: 200px; height: 200px;">
                     <h4 style="margin-bottom: 4px;">David K.</h4>
                     <p style="color: var(--color-accent); font-size: var(--size-caption);">Facility Manager</p>
                 </div>
@@ -145,19 +186,26 @@
 
         <!-- Location & Hours -->
         <section class="container" style="padding-top: 40px; padding-bottom: 80px;">
-            <div class="grid grid-2" style="background-color: var(--color-surface); padding: 40px; border-radius: var(--radius-base); box-shadow: var(--shadow-soft);">
-                <div>
+            <div class="grid grid-2"
+                style="background-color: var(--color-surface); padding: 40px; border-radius: var(--radius-base); box-shadow: var(--shadow-soft); align-items: center;">
+                <div class="copy-center">
                     <h2>Location & Hours</h2>
                     <ul class="feature-list" style="margin-top: 24px;">
-                        <li><i class="ph-fill ph-map-pin"></i> <strong>Address:</strong> 123 Sensory Lane, Playville, NY 12345</li>
+                        <li><i class="ph-fill ph-map-pin"></i> <strong>Address:</strong> 123 Sensory Lane, Playville, NY
+                            12345</li>
                         <li><i class="ph-fill ph-car"></i> <strong>Parking:</strong> Free lot behind the building</li>
                         <li><i class="ph-fill ph-clock"></i> <strong>Mon-Sat:</strong> 9:00 AM - 5:00 PM</li>
                         <li><i class="ph-fill ph-clock"></i> <strong>Sunday:</strong> Reserved for Private Parties</li>
                     </ul>
                 </div>
-                <div style="border-radius: var(--radius-base); overflow: hidden; height: 300px; background-color: var(--color-border); display: flex; align-items: center; justify-content: center;">
-                    <!-- Google Maps Placeholder -->
-                    <p style="color: var(--color-text-muted);"><i class="ph ph-map" style="font-size: 2rem;"></i><br>Interactive Map Embed</p>
+                <div
+                    style="border-radius: var(--radius-base); overflow: hidden; height: 300px; background-color: var(--color-border);">
+                    <!-- Google Maps embed -->
+                    <iframe
+                        src="https://www.google.com/maps?q=123%20Sensory%20Lane%2C%20Playville%2C%20NY%2012345&amp;output=embed"
+                        title="Map showing Sensory Art Playroom, 123 Sensory Lane, Playville, NY 12345" width="100%"
+                        height="100%" style="border: 0; display: block;" loading="lazy" allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </section>
@@ -166,6 +214,50 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="ph-fill ph-palette"></i> MiniMinds
+                    </a>
+                    <p>A safe, tactile, and joy-filled sensory art space designed exclusively for toddlers.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><i
+                                class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i
+                                class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><i class="ph-fill ph-tiktok-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="sessions-passes.html">Sessions &amp; Passes</a></li>
+                        <li><a href="birthday-parties.html">Birthday Parties</a></li>
+                        <li><a href="facilities.html">Our Facilities</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Waiver &amp; Rules</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Visit Us</h4>
+                    <ul class="footer-links" style="color: var(--color-text-muted);">
+                        <li style="margin-bottom: 10px;"><i class="ph ph-map-pin"></i> 123 Sensory Lane, Playville</li>
+                        <li style="margin-bottom: 10px;"><i class="ph ph-phone"></i> (555) 123-4567</li>
+                        <li><i class="ph ph-clock"></i> Mon&ndash;Sat: 9am &ndash; 5pm</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="footer-bottom">
                 <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
             </div>
@@ -174,4 +266,5 @@
 
     <script src="assets/js/main.js"></script>
 </body>
+
 </html>

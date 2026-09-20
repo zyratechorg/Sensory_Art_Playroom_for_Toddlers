@@ -8,6 +8,9 @@
     <meta name="description"
         content="MiniMinds is a premium sensory art playroom designed specifically for toddlers. Book a session to let your child paint, splash, and explore safely.">
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
     <!-- Icons (Phosphor Icons - Rounded Style) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -80,21 +83,21 @@
     <div class="drawer-overlay"></div>
     <div class="mobile-drawer">
         <div class="drawer-header">
-            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
             <button class="drawer-close" aria-label="Close Menu">
                 <i class="ph ph-x"></i>
             </button>
         </div>
         <nav class="mobile-nav-links">
-            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="index.html" class="mobile-nav-link active" aria-current="page">Home</a>
             <a href="home2.html" class="mobile-nav-link">Home 2</a>
             <a href="sessions-passes.html" class="mobile-nav-link">Sessions &amp; Passes</a>
             <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
             <a href="facilities.html" class="mobile-nav-link">Facilities</a>
             <a href="contact.html" class="mobile-nav-link">Contact</a>
             <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
-            <a href="login.html" class="mobile-nav-link">Login</a>
         </nav>
+        <a href="login.html" class="btn btn-primary drawer-login"><i class="ph ph-sign-in"></i> Login</a>
         <div class="mobile-actions">
             <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
                 <i class="ph ph-moon"></i>
@@ -138,8 +141,8 @@
                     </div>
                 </div>
             </div>
-            <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=900&q=80"
-                alt="Toddler playing with colourful paints" class="hero-image reveal delay-4">
+            <img src="assets/images/hero-toddler-paint-splash.jpg" alt="Toddler playing with colourful paints"
+                class="hero-image reveal delay-4">
         </section>
 
         <!-- Trust ticker -->
@@ -172,8 +175,8 @@
             <div class="grid grid-3">
                 <div class="card reveal delay-1">
                     <div class="card-media">
-                        <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=720&h=450&q=80"
-                            alt="Toddler painting with bright colours" loading="lazy">
+                        <img src="assets/images/zone-messy-art-studio.jpg" alt="Toddler painting with bright colours"
+                            loading="lazy">
                     </div>
                     <div class="card-icon coral"><i class="ph-fill ph-drop"></i></div>
                     <h3>Messy Art Studio</h3>
@@ -182,17 +185,17 @@
                 </div>
                 <div class="card reveal delay-2">
                     <div class="card-media">
-                        <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=720&h=450&q=80"
+                        <img src="assets/images/zone-light-sound-room.jpg"
                             alt="Soft glowing lights in a calm sensory room" loading="lazy">
                     </div>
                     <div class="card-icon"><i class="ph-fill ph-lightbulb"></i></div>
-                    <h3>Light &amp; Sound Room</h3>
+                    <h3>Light Room</h3>
                     <p>Soft glowing orbs, gentle chimes, and shadow play to engage visual and auditory senses safely.
                     </p>
                 </div>
                 <div class="card reveal delay-3">
                     <div class="card-media">
-                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=720&h=450&q=80"
+                        <img src="assets/images/zone-textures-ball-pit.jpg"
                             alt="Child exploring textured play materials" loading="lazy">
                     </div>
                     <div class="card-icon pink"><i class="ph-fill ph-hand-swipe-left"></i></div>
@@ -291,8 +294,7 @@
         <section class="container">
             <div class="panel">
                 <div class="grid grid-2 items-center">
-                    <img class="reveal"
-                        src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+                    <img class="reveal" src="assets/images/feature-motor-skills-play.jpg"
                         alt="Child developing motor skills through play"
                         style="aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
                     <div class="reveal delay-2 copy-center">
@@ -324,7 +326,7 @@
             <div class="grid grid-3">
                 <div class="card card-flat reveal delay-1">
                     <div class="card-thumb">
-                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=640&h=360&q=80"
+                        <img src="assets/images/feature-hospital-grade-clean.jpg"
                             alt="Clean, freshly prepared play space" loading="lazy">
                         <span class="card-thumb-badge"><i class="ph-duotone ph-shield-check"
                                 style="color: var(--color-success);"></i></span>
@@ -335,7 +337,7 @@
                 </div>
                 <div class="card card-flat reveal delay-2">
                     <div class="card-thumb">
-                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=640&h=360&q=80"
+                        <img src="assets/images/feature-small-groups-play.jpg"
                             alt="A small group of toddlers playing together" loading="lazy">
                         <span class="card-thumb-badge"><i class="ph-duotone ph-users-three"
                                 style="color: var(--color-primary);"></i></span>
@@ -346,7 +348,7 @@
 
                 <div class="card card-flat reveal delay-4">
                     <div class="card-thumb">
-                        <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=640&h=360&q=80"
+                        <img src="assets/images/feature-taste-safe-materials.jpg"
                             alt="Taste-safe paints and playdough on a table" loading="lazy">
                         <span class="card-thumb-badge"><i class="ph-duotone ph-plant"
                                 style="color: var(--color-accent);"></i></span>
@@ -367,14 +369,14 @@
             <div class="grid grid-3">
                 <div class="card testimonial reveal delay-1">
                     <div class="testimonial-stars" aria-label="Rated 5 out of 5">
-                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                            class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                     </div>
                     <p>&ldquo;The best hour of our week. My daughter is usually shy, but the staff make her feel so
                         safe. And I do not have to clean up the paint.&rdquo;</p>
                     <div class="testimonial-author">
-                        <img class="testimonial-avatar"
-                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=140&h=140&q=80"
-                            alt="" loading="lazy">
+                        <img class="testimonial-avatar" src="assets/images/testimonial-avatar-sarah-t.jpg" alt=""
+                            loading="lazy">
                         <div>
                             <strong style="color: var(--color-primary);">Sarah T.</strong>
                             <span>Mum of two</span>
@@ -383,14 +385,14 @@
                 </div>
                 <div class="card testimonial reveal delay-2">
                     <div class="testimonial-stars" aria-label="Rated 5 out of 5">
-                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                            class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                     </div>
                     <p>&ldquo;Incredible facility. The attention to detail around safety and sensory-friendly lighting
                         is unmatched. We bought an unlimited pass immediately.&rdquo;</p>
                     <div class="testimonial-author">
-                        <img class="testimonial-avatar"
-                            src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=140&h=140&q=80"
-                            alt="" loading="lazy">
+                        <img class="testimonial-avatar" src="assets/images/testimonial-avatar-mark-j.jpg" alt=""
+                            loading="lazy">
                         <div>
                             <strong style="color: var(--color-secondary);">Mark J.</strong>
                             <span>Dad of one</span>
@@ -399,14 +401,14 @@
                 </div>
                 <div class="card testimonial reveal delay-3">
                     <div class="testimonial-stars" aria-label="Rated 5 out of 5">
-                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                            class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                     </div>
                     <p>&ldquo;We hosted my son&rsquo;s second birthday here and it was flawless. They handled everything
                         and the kids were mesmerised.&rdquo;</p>
                     <div class="testimonial-author">
-                        <img class="testimonial-avatar"
-                            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=140&h=140&q=80"
-                            alt="" loading="lazy">
+                        <img class="testimonial-avatar" src="assets/images/testimonial-avatar-elena-r.jpg" alt=""
+                            loading="lazy">
                         <div>
                             <strong style="color: var(--color-accent);">Elena R.</strong>
                             <span>Mum of one</span>

@@ -28,14 +28,14 @@
 /* Navbar / Drawer */
 [dir="rtl"] .mobile-drawer {
   right: auto;
-  left: -100%;
+  left: 0;
+  transform: translateX(-105%);
   border-left: none;
   border-right: 1px solid var(--color-border);
 }
 
 [dir="rtl"] .mobile-drawer.open {
-  left: 0;
-  right: auto;
+  transform: none;
 }
 
 [dir="rtl"] .drawer-header {
@@ -69,9 +69,15 @@
 }
 
 /* Mobile drawer link hover indent mirrors */
-[dir="rtl"] .mobile-nav-link:hover {
+[dir="rtl"] .mobile-nav-link:hover,
+[dir="rtl"] .mobile-nav-link.active {
   padding-left: 16px;
   padding-right: 22px;
+}
+
+/* The active marker bar flips to the trailing edge */
+[dir="rtl"] .mobile-nav-link.active {
+  box-shadow: inset -3px 0 0 var(--color-primary);
 }
 
 /* Interactive modules */

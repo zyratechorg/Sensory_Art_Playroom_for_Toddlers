@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniMinds | Sessions & Passes</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
@@ -41,24 +44,32 @@
         </div>
     </header>
 
+    <!-- Mobile Drawer -->
     <div class="drawer-overlay"></div>
     <div class="mobile-drawer">
         <div class="drawer-header">
-            <div class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</div>
-            <button class="drawer-close"><i class="ph ph-x"></i></button>
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <button class="drawer-close" aria-label="Close Menu">
+                <i class="ph ph-x"></i>
+            </button>
         </div>
         <nav class="mobile-nav-links">
             <a href="index.html" class="mobile-nav-link">Home</a>
-            <a href="sessions-passes.html" class="mobile-nav-link">Sessions & Passes</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="sessions-passes.html" class="mobile-nav-link active" aria-current="page">Sessions &amp; Passes</a>
             <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
             <a href="facilities.html" class="mobile-nav-link">Facilities</a>
             <a href="contact.html" class="mobile-nav-link">Contact</a>
             <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
-            <a href="login.html" class="mobile-nav-link">Login</a>
         </nav>
+        <a href="login.html" class="btn btn-primary drawer-login"><i class="ph ph-sign-in"></i> Login</a>
         <div class="mobile-actions">
-            <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
-            <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+            <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon"></i>
+            </button>
+            <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                <i class="ph ph-arrows-left-right"></i>
+            </button>
         </div>
     </div>
 
@@ -126,7 +137,7 @@
             <div class="grid grid-3">
                 <div class="tile">
                     <div class="tile-media">
-                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=720&h=450&q=80"
+                        <img src="assets/images/session-arrive-settle.jpg"
                             alt="Parent and toddler arriving at the playroom" loading="lazy">
                     </div>
                     <div class="tile-caption">
@@ -138,20 +149,21 @@
 
                 <div class="tile">
                     <div class="tile-media">
-                        <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=720&h=450&q=80"
+                        <img src="assets/images/session-open-play.jpg"
                             alt="Toddler painting during a messy play session" loading="lazy">
                     </div>
                     <div class="tile-caption">
                         <h3>2 &middot; Open play</h3>
-                        <p>An hour across every zone at your child&rsquo;s own pace, with a facilitator on hand but never
+                        <p>An hour across every zone at your child&rsquo;s own pace, with a facilitator on hand but
+                            never
                             hovering.</p>
                     </div>
                 </div>
 
                 <div class="tile">
                     <div class="tile-media">
-                        <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe829?auto=format&fit=crop&w=720&h=450&q=80"
-                            alt="Calm, dimly lit wind-down corner" loading="lazy">
+                        <img src="assets/images/session-wind-down.jpg" alt="Calm, dimly lit wind-down corner"
+                            loading="lazy">
                     </div>
                     <div class="tile-caption">
                         <h3>3 &middot; Wind down</h3>
@@ -225,8 +237,51 @@
 
     <!-- Footer (Identical) -->
     <footer class="footer">
-        <!-- Footer content... -->
         <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="ph-fill ph-palette"></i> MiniMinds
+                    </a>
+                    <p>A safe, tactile, and joy-filled sensory art space designed exclusively for toddlers.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><i
+                                class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i
+                                class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><i class="ph-fill ph-tiktok-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="sessions-passes.html">Sessions &amp; Passes</a></li>
+                        <li><a href="birthday-parties.html">Birthday Parties</a></li>
+                        <li><a href="facilities.html">Our Facilities</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Waiver &amp; Rules</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Visit Us</h4>
+                    <ul class="footer-links" style="color: var(--color-text-muted);">
+                        <li style="margin-bottom: 10px;"><i class="ph ph-map-pin"></i> 123 Sensory Lane, Playville</li>
+                        <li style="margin-bottom: 10px;"><i class="ph ph-phone"></i> (555) 123-4567</li>
+                        <li><i class="ph ph-clock"></i> Mon&ndash;Sat: 9am &ndash; 5pm</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="footer-bottom">
                 <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
             </div>
