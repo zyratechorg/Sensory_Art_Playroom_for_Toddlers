@@ -88,21 +88,38 @@
        3. RTL Toggle
        ====================================================================== */
     const rtlToggles = document.querySelectorAll('.rtl-toggle');
+    const root = document.documentElement;
+
+    /* Everything anchored to an edge - the closed drawer above all - jumps to
+       the opposite side when dir flips. Left to transition, the off-screen
+       drawer visibly sweeps across the viewport, which reads as the hamburger
+       menu flashing open. Transitions are suppressed for the frame in which
+       the flip lands, then restored. */
+    function setDirection(rtl) {
+      root.classList.add('dir-switching');
+
+      if (rtl) {
+        root.setAttribute('dir', 'rtl');
+        localStorage.setItem('rtl-mode', 'true');
+      } else {
+        root.removeAttribute('dir');
+        localStorage.setItem('rtl-mode', 'false');
+      }
+
+      // Force the new layout to be committed while transitions are still off.
+      void root.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => root.classList.remove('dir-switching'));
+      });
+    }
 
     if (localStorage.getItem('rtl-mode') === 'true') {
-      document.documentElement.setAttribute('dir', 'rtl');
+      setDirection(true);
     }
 
     rtlToggles.forEach((toggle) => {
       toggle.addEventListener('click', () => {
-        const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
-        if (isRTL) {
-          document.documentElement.removeAttribute('dir');
-          localStorage.setItem('rtl-mode', 'false');
-        } else {
-          document.documentElement.setAttribute('dir', 'rtl');
-          localStorage.setItem('rtl-mode', 'true');
-        }
+        setDirection(root.getAttribute('dir') !== 'rtl');
       });
     });
 
@@ -145,6 +162,29 @@
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
     }
+
+    /* ======================================================================
+       5b. Back to top
+       Injected rather than repeated in every page's markup - it is chrome
+       with no content of its own, and every page loads this file.
+       ====================================================================== */
+    const backToTop = document.createElement('button');
+    backToTop.type = 'button';
+    backToTop.className = 'back-to-top';
+    backToTop.setAttribute('aria-label', 'Back to top');
+    backToTop.title = 'Back to top';
+    backToTop.innerHTML = '<i class="ph ph-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(backToTop);
+
+    const onBackToTopScroll = () => {
+      backToTop.classList.toggle('is-visible', window.scrollY > 400);
+    };
+    onBackToTopScroll();
+    window.addEventListener('scroll', onBackToTopScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
 
     /* ======================================================================
        6. Count-up stats (hero proof numbers)

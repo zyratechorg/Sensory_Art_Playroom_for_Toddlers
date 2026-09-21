@@ -111,3 +111,42 @@
 
 /* Toggle RTL Button - inherits .icon-btn styling from the core sheet */
 .rtl-toggle { cursor: pointer; }
+
+/* Date fields.
+   The value itself stays LTR - mm/dd/yyyy must not be reordered - but the
+   picker glyph belongs on the leading edge, which in RTL is the left. It is
+   absolutely positioned there and the field is padded to keep clear of it. */
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="time"],
+[dir="rtl"] input[type="datetime-local"],
+[dir="rtl"] input[type="month"] {
+  position: relative;
+  direction: ltr;
+  text-align: right;
+  padding-left: 52px;
+}
+
+[dir="rtl"] input[type="date"]::-webkit-calendar-picker-indicator,
+[dir="rtl"] input[type="time"]::-webkit-calendar-picker-indicator,
+[dir="rtl"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+[dir="rtl"] input[type="month"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 14px;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+/* Home 2 hero word rotator.
+   The rotator is an inline-grid stacking every word in one cell, so its box
+   is always as wide as the longest word ("Discover."), and the shorter
+   active word leaves slack. In RTL the phrase reorders to put the rotator
+   first, which put that slack between the word and "Ready to" - the gap in
+   the middle of the headline. Aligning the word to the box's trailing edge
+   moves the slack to the outer end of the line, where the centred heading
+   absorbs it, exactly as it does on the LTR page. The heading still flips
+   with the rest of the page. */
+[dir="rtl"] .rotator {
+  text-align: right;
+}
