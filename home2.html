@@ -16,11 +16,15 @@
     <link rel="stylesheet" href="assets/css/rtl.css">
 
     <style>
-        /* Home 2 hero: full-bleed photograph behind a glass headline card */
+        /* Home 2 hero: dark photographic stage, split copy + floating collage */
         .hero-photo {
             position: relative;
-            min-height: 92vh;
+            min-height: 100vh;
             isolation: isolate;
+            overflow: hidden;
+            text-align: left;
+            padding-block: clamp(130px, 13vw, 170px) clamp(90px, 9vw, 130px);
+            color: #fff;
         }
 
         .hero-photo::before {
@@ -31,6 +35,8 @@
             background-image: url('assets/images/hero-full-bleed-playroom.jpg');
             background-size: cover;
             background-position: center;
+            transform: scale(1.08);
+            filter: blur(3px) saturate(115%);
         }
 
         .hero-photo::after {
@@ -39,34 +45,162 @@
             inset: 0;
             z-index: -1;
             background:
-                linear-gradient(180deg, rgba(20, 13, 25, 0.55) 0%, rgba(20, 13, 25, 0.35) 45%, rgba(20, 13, 25, 0.72) 100%),
-                radial-gradient(60rem 40rem at 20% 10%, rgba(238, 107, 59, 0.28), transparent 60%);
+                radial-gradient(48rem 32rem at 85% 20%, rgba(240, 156, 192, 0.35), transparent 60%),
+                radial-gradient(42rem 30rem at 10% 90%, rgba(238, 107, 59, 0.38), transparent 60%),
+                linear-gradient(115deg, rgba(20, 13, 25, 0.92) 0%, rgba(20, 13, 25, 0.78) 45%, rgba(20, 13, 25, 0.55) 100%);
         }
 
-        .hero-glass {
-            background-color: rgba(255, 255, 255, 0.1);
-            -webkit-backdrop-filter: saturate(180%) blur(22px);
-            backdrop-filter: saturate(180%) blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: var(--radius-xl);
-            padding: clamp(32px, 5vw, 60px);
-            box-shadow: var(--shadow-xl);
+        .hero-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+        }
+
+        .hero-centered .hero-copy { margin: 0; max-width: 600px; }
+        .hero-copy h1 {
             color: #fff;
+            font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+            line-height: 1.02;
         }
+        .hero-centered .hero-copy .lead-text {
+            margin-inline: 0;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+        }
+        .hero-ctas { margin-top: 32px; }
 
-        .hero-glass h1 {
+        .btn-ghost-light {
+            background: rgba(255, 255, 255, 0.12);
             color: #fff;
+            border-color: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+        .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .hero-trust p { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
+        .hero-trust strong { color: #fff; }
+        .trust-avatars { display: flex; }
+        .trust-avatars img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #1b1220;
+            margin-inline-start: -10px;
+        }
+        .trust-avatars img:first-child { margin-inline-start: 0; }
+
+        /* Collage */
+        .hero-collage {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            max-width: 540px;
+            justify-self: end;
+        }
+        .hero-collage .tile {
+            position: absolute;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+        }
+        .tile-main {
+            top: 8%;
+            left: 4%;
+            width: 80%;
+            height: 82%;
+            border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+            animation: h2-bob 8s ease-in-out infinite alternate;
+        }
+        .tile-top {
+            top: 0;
+            right: 0;
+            width: 38%;
+            aspect-ratio: 1;
+            border-radius: 28px;
+            transform: rotate(6deg);
+            animation: h2-bob 7s ease-in-out -2s infinite alternate;
+        }
+        .tile-bottom {
+            bottom: 2%;
+            right: 6%;
+            width: 34%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            animation: h2-bob 9s ease-in-out -4s infinite alternate;
         }
 
-        .hero-glass .lead-text {
-            color: rgba(255, 255, 255, 0.88);
+        .float-chip {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #2a1d30;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+            animation: h2-bob 6s ease-in-out -1s infinite alternate;
+        }
+        .float-chip i { color: var(--color-primary); font-size: 1.1rem; }
+        .chip-a { top: 14%; left: -4%; }
+        .chip-b { bottom: 8%; left: 8%; animation-delay: -3s; }
+
+        /* Paint-splash dots */
+        .paint-dot {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0.85;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot-1 { width: 22px; height: 22px; background: #FFC48C; top: 22%; left: 46%; }
+        .dot-2 { width: 14px; height: 14px; background: #F09CC0; top: 70%; left: 4%; }
+        .dot-3 { width: 30px; height: 30px; background: #7FD1C7; bottom: 12%; left: 52%; }
+
+        .scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            animation: h2-bob 2.4s ease-in-out infinite alternate;
         }
 
-        /* Smooth word rotator - replaces the old stepped typewriter */
+        @keyframes h2-bob {
+            from { translate: 0 0; }
+            to   { translate: 0 -12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-collage .tile, .float-chip, .scroll-cue { animation: none; }
+        }
+
+        /* Smooth word rotator */
         .rotator {
             display: inline-grid;
             vertical-align: bottom;
-            text-align: left;
+            text-align: start;
         }
 
         .rotator>span {
@@ -86,30 +220,21 @@
             transform: none;
         }
 
-        /* Tablet (768px / 1024px): the 92vh floor and the tall centred-hero
-           padding are sized for a wide desktop crop, and on a narrow, tall
-           viewport they left a dead band of photograph under the glass card.
-           78vh still shows a generous sweep of the image below the card
-           without the gap. */
         @media (max-width: 1024px) {
-            .hero-photo {
-                min-height: 78vh;
-                /* .hero turns into a column at this breakpoint, which leaves
-                   its `align-items: center` governing the horizontal axis and
-                   the vertical one defaulting to flex-start - that is what
-                   pinned the glass card to the top of the photo. */
-                justify-content: center;
-                /* Symmetric so the centred card sits in the middle of the
-                   image rather than being nudged down by a heavy top pad;
-                   132px still clears the fixed header. */
-                padding-block: 132px;
-            }
+            .hero-photo { min-height: auto; padding-block: 128px 100px; }
+            .hero-split { grid-template-columns: 1fr; text-align: center; }
+            .hero-centered .hero-copy { margin: 0 auto; }
+            .hero-centered .hero-copy .lead-text { margin-inline: auto; }
+            .hero-ctas, .hero-trust { justify-content: center; }
+            .hero-collage { justify-self: center; max-width: 460px; }
+            .rotator { text-align: center; }
         }
 
         @media (max-width: 560px) {
-            .hero-photo {
-                padding-block: 104px;
-            }
+            .hero-photo { padding-block: 104px 90px; }
+            .hero-trust { flex-direction: column; gap: 10px; }
+            .float-chip { font-size: 0.78rem; padding: 8px 12px; }
+            .chip-a { left: 0; }
         }
     </style>
 </head>
@@ -124,6 +249,7 @@
             <nav class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="home2.html" class="nav-link active">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
                 <a href="sessions-passes.html" class="nav-link">Sessions &amp; Passes</a>
                 <a href="birthday-parties.html" class="nav-link">Birthday Parties</a>
                 <a href="facilities.html" class="nav-link">Facilities</a>
@@ -161,6 +287,7 @@
         <nav class="mobile-nav-links">
             <a href="index.html" class="mobile-nav-link">Home</a>
             <a href="home2.html" class="mobile-nav-link active" aria-current="page">Home 2</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
             <a href="sessions-passes.html" class="mobile-nav-link">Sessions &amp; Passes</a>
             <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
             <a href="facilities.html" class="mobile-nav-link">Facilities</a>
@@ -178,15 +305,15 @@
         <a href="login.html" class="btn btn-primary drawer-login"><i class="ph ph-sign-in"></i> Login</a>
     </div>
 
-    <main>
-        <!-- Hero: full-bleed photo, centred glass card -->
+    <main class="home-main">
+        <!-- Hero: dark photo stage, split copy + floating photo collage -->
         <section class="hero hero-centered hero-photo">
-            <div class="container">
-                <div class="hero-content hero-glass">
+            <div class="container hero-split">
+                <div class="hero-content hero-copy">
                     <span class="eyebrow on-dark reveal"><i class="ph-fill ph-sparkle"></i> Playville &middot; Ages
                         0&ndash;4</span>
                     <h1 class="reveal delay-1">
-                        Ready to
+                        Ready to<br>
                         <span class="rotator">
                             <span class="is-active">Paint.</span>
                             <span aria-hidden="true">Splash.</span>
@@ -196,13 +323,25 @@
                     </h1>
                     <p class="lead-text reveal delay-2">The premier tactile playroom designed for toddler development
                         and uninhibited joy.</p>
-                    <div class="flex flex-wrap justify-center gap-2 reveal delay-3" style="margin-top: 32px;">
+                    <div class="flex flex-wrap gap-2 hero-ctas reveal delay-3">
                         <a href="#planner" class="btn btn-primary btn-lg">Plan your visit <i
                                 class="ph ph-arrow-down"></i></a>
-                        <a href="birthday-parties.html" class="btn btn-lg"
-                            style="background: rgba(255,255,255,0.16); color:#fff; border-color: rgba(255,255,255,0.32);">Plan
-                            a party</a>
+                        <a href="birthday-parties.html" class="btn btn-lg btn-ghost-light">Plan a party</a>
                     </div>
+                    <div class="hero-trust reveal delay-4">
+                        <div class="trust-avatars" aria-hidden="true">
+                            <img src="assets/images/testimonial-avatar-priya-n.jpg" alt="">
+                            <img src="assets/images/testimonial-avatar-tom-aoife-b.jpg" alt="">
+                            <img src="assets/images/testimonial-avatar-danielle-o.jpg" alt="">
+                        </div>
+                        <p><strong>4.9/5</strong> from 1,200+ Playville families</p>
+                    </div>
+                </div>
+
+                <div class="hero-collage reveal delay-2" aria-hidden="true">
+                    <img class="tile tile-main" src="assets/images/gallery-toddler-finger-paint.jpg" alt="">
+                    <img class="tile tile-top" src="assets/images/gallery-light-room-low-sensory.jpg" alt="">
+                    <img class="tile tile-bottom" src="assets/images/gallery-textures-bin.jpg" alt="">
                 </div>
             </div>
         </section>
@@ -563,7 +702,7 @@
         </section>
 
         <!-- CTA -->
-        <section class="container" style="padding-top: 0;">
+        <section class="container">
             <div class="cta-banner reveal">
                 <span class="eyebrow on-dark"><i class="ph-fill ph-ticket"></i> Drop-in or pass</span>
                 <h2>Your first session is a gentle one</h2>
@@ -597,6 +736,7 @@
                     <ul class="footer-links">
                         <li><a href="sessions-passes.html">Sessions &amp; Passes</a></li>
                         <li><a href="birthday-parties.html">Birthday Parties</a></li>
+                        <li><a href="about.html">About Us</a></li>
                         <li><a href="facilities.html">Our Facilities</a></li>
                     </ul>
                 </div>

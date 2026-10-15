@@ -1271,6 +1271,11 @@ input[type="date"]::-moz-calendar-picker-indicator {
   100% { transform: translate(-24px, 24px) scale(0.95) rotate(-6deg); }
 }
 
+@keyframes hero-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-12px); }
+}
+
 /* Scroll-triggered reveal (driven by IntersectionObserver in main.js) */
 .reveal {
   opacity: 0;
@@ -1359,19 +1364,33 @@ input[type="date"]::-moz-calendar-picker-indicator {
 .hero-content h1 { margin-bottom: var(--spacing-3); }
 .hero-content .lead-text { max-width: 52ch; }
 
+/* Home 1: copy and photo share a two-column grid, so the photo sits in flow
+   and is never cropped by the hero's own bounds. */
+.hero:not(.hero-centered) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--spacing-5);
+  overflow: visible;
+}
+
+/* Home pages: exactly one --section-y between consecutive sections. */
+.home-main > section + section { padding-top: 0; }
+/* ...except right after a full-bleed hero, whose padding sits inside its own background. */
+.home-main > .hero + section { padding-top: var(--section-y); }
+
 .hero-image {
-  position: absolute;
-  right: 4%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44%;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
   aspect-ratio: 4 / 5;
-  max-height: 72vh;
+  height: auto;
   object-fit: cover;
+  object-position: 50% 30%;
   border-radius: var(--radius-blob);
   box-shadow: var(--shadow-xl);
   z-index: 5;
-  animation: float 18s ease-in-out infinite alternate;
+  animation: hero-bob 9s ease-in-out infinite alternate;
 }
 
 /* Trust row under hero CTAs */
@@ -2440,8 +2459,16 @@ input[type="date"]::-moz-calendar-picker-indicator {
   .container { max-width: 1280px; }
 }
 
-@media (min-width: 1025px) and (max-width: 1200px) {
-  .nav-link { padding: 9px 11px; font-size: 0.85rem; }
+@media (min-width: 1200px) and (max-width: 1320px) {
+  .nav-link { padding: 9px 10px; font-size: 0.85rem; }
+}
+
+/* Eight links plus actions can't share one row below ~1200px (they spilled
+   past the edge at 1024), so the hamburger drawer takes over there. */
+@media (max-width: 1199px) {
+  .nav-links, .desktop-auth { display: none; }
+  .hamburger { display: flex; }
+  .nav-actions .rtl-toggle { display: none; }
 }
 
 @media (min-width: 1025px) and (max-width: 1439px) {
@@ -2463,11 +2490,14 @@ input[type="date"]::-moz-calendar-picker-indicator {
   .hero .flex { justify-content: center; }
   .hero-proof { justify-content: center; }
 
+  .hero:not(.hero-centered) { grid-template-columns: 1fr; }
+
   .hero-image {
     position: relative;
     width: min(82%, 460px);
     aspect-ratio: 5 / 4;
-    margin: var(--spacing-5) auto 0;
+    justify-self: center;
+    margin: var(--spacing-3) auto 0;
     right: auto;
     top: auto;
     transform: none;

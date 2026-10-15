@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMinds | About Us</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        /* About: horizontal timeline, vertical below 900px */
+        .timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--spacing-3);
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            border-radius: 999px;
+            background-image: var(--grad-warm);
+            opacity: 0.5;
+        }
+        .timeline-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: var(--spacing-2);
+        }
+        .timeline-dot {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+            background-image: var(--grad-warm);
+            box-shadow: var(--shadow-glow-primary);
+            border: 4px solid var(--color-bg);
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-3);
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+            width: 100%;
+        }
+        .timeline-dot, .timeline-card {
+            transition: transform var(--transition-bounce), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .timeline-item:hover .timeline-card {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+        .timeline-item:hover .timeline-dot { transform: scale(1.15) rotate(-10deg); }
+        .timeline-year { transition: letter-spacing var(--transition-base); }
+        .timeline-item:hover .timeline-year { letter-spacing: 0.04em; }
+        @media (prefers-reduced-motion: reduce) {
+            .timeline-item:hover .timeline-card, .timeline-item:hover .timeline-dot { transform: none; }
+        }
+        /* Values: 4 across, 2x2 on tablet, stacked on phones; titles reserve
+           two lines so every description starts at the same height. */
+        .values-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .values-grid .card h4 { min-height: 2.5em; display: flex; align-items: center; justify-content: center; line-height: 1.25; }
+        @media (max-width: 1024px) { .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) {
+            .values-grid { grid-template-columns: 1fr; }
+            .values-grid .card h4 { min-height: 0; }
+        }
+        .timeline-card h4 { margin: 6px 0 8px; min-height: 2.5em; line-height: 1.25; display: flex; align-items: center; justify-content: center; }
+        .timeline-card p { margin: 0; font-size: var(--size-caption); color: var(--color-text-muted); }
+        .timeline-year {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 900px) {
+            .timeline { grid-template-columns: 1fr; gap: var(--spacing-3); max-width: 560px; margin-inline: auto; }
+            .timeline::before { top: 0; bottom: 0; left: auto; right: auto; inset-inline-start: 27px; width: 3px; height: auto; }
+            /* RTL: keep English sentence punctuation at the end, text still right-aligned */
+            [dir="rtl"] .timeline-card h4, [dir="rtl"] .timeline-card p { unicode-bidi: plaintext; text-align: right; }
+            .timeline-item { flex-direction: row; align-items: flex-start; text-align: start; }
+            .timeline-dot { flex-shrink: 0; }
+            .timeline-card h4 { min-height: 0; display: block; }
+        }
+        /* Team: tall photo cards with a tinted blob backdrop */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--spacing-4);
+        }
+        .team-card {
+            position: relative;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 14px 14px var(--spacing-3);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-bounce), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .team-card:hover { transform: translateY(-8px) rotate(-0.6deg); box-shadow: var(--shadow-lg); border-color: var(--tone); }
+        .team-card:nth-child(2):hover { transform: translateY(-8px) rotate(0.6deg); }
+        .team-photo {
+            position: relative;
+            aspect-ratio: 4 / 4.4;
+            border-radius: calc(var(--radius-xl) - 8px);
+            overflow: hidden;
+            background: color-mix(in srgb, var(--tone) 18%, transparent);
+        }
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 25%;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+        .team-card:hover .team-photo img { transform: scale(1.06); }
+        .team-tag {
+            position: absolute;
+            top: 12px;
+            inset-inline-start: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--tone);
+            font-size: 0.78rem;
+            font-weight: 650;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-sm);
+        }
+        /* Cards stretch to equal height and the fact line pins to the bottom,
+           so the bio and the divider line up across every card. */
+        .team-card { display: flex; flex-direction: column; }
+        .team-body { padding: var(--spacing-3) 8px 0; text-align: center; flex: 1; display: flex; flex-direction: column; }
+        .team-body .team-fact { margin-top: auto; }
+        .team-body h4 { margin: 0 0 2px; font-size: 1.3rem; }
+        .team-role { margin: 0 0 12px; color: var(--tone); font-weight: 600; font-size: var(--size-caption); }
+        .team-bio { margin: 0 0 16px; color: var(--color-text-muted); font-size: 0.95rem; }
+        .team-fact {
+            margin: 0;
+            padding-top: 12px;
+            border-top: 1px dashed var(--color-border);
+            font-size: var(--size-caption);
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .team-fact { justify-content: center; }
+        .team-fact i { color: var(--tone); }
+        /* Tablet: 2 across, the odd last card centred on its own row */
+        @media (max-width: 900px) {
+            .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .team-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc((100% - var(--spacing-4)) / 2);
+            }
+        }
+        @media (max-width: 560px) {
+            .team-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+            .team-card:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .team-card:hover, .team-card:nth-child(2):hover, .team-card:hover .team-photo img { transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="sessions-passes.html" class="nav-link">Sessions & Passes</a>
+                <a href="birthday-parties.html" class="nav-link">Birthday Parties</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL" title="Toggle Right-to-Left">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+                <div class="desktop-auth">
+                    <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i
+                            class="ph ph-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger" aria-label="Menu"><i class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="drawer-overlay"></div>
+    <div class="mobile-drawer">
+        <div class="drawer-header">
+            <a href="index.html" class="logo"><i class="ph-fill ph-palette"></i> MiniMinds</a>
+            <button class="drawer-close" aria-label="Close Menu">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="about.html" class="mobile-nav-link active" aria-current="page">About</a>
+            <a href="sessions-passes.html" class="mobile-nav-link">Sessions &amp; Passes</a>
+            <a href="birthday-parties.html" class="mobile-nav-link">Birthday Parties</a>
+            <a href="facilities.html" class="mobile-nav-link">Facilities</a>
+            <a href="contact.html" class="mobile-nav-link">Contact</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+        </nav>
+        <div class="mobile-actions">
+            <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon"></i>
+            </button>
+            <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                <i class="ph ph-arrows-left-right"></i>
+            </button>
+        </div>
+        <a href="login.html" class="btn btn-primary drawer-login"><i class="ph ph-sign-in"></i> Login</a>
+    </div>
+
+    <main class="page-main">
+
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-heart"></i> About</span>
+                <h1>Our Story &amp; Team</h1>
+                <p class="lead-text">A sensory art playroom built around how toddlers actually learn &mdash; through touch, colour and play.</p>
+            </div>
+            <div class="zone-row">
+                <img src="assets/images/about-founders-studio.jpg" alt="MiniMinds educators painting with toddlers in the studio"
+                    style="width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; object-fit: cover;">
+                <div class="zone-copy" style="text-align: center;">
+                    <span class="eyebrow"><i class="ph-fill ph-sparkle"></i> Who we are</span>
+                    <h2>Big wonder, made for <span class="text-gradient">little hands</span></h2>
+                    <p class="lead-text">MiniMinds began in 2019 when two early-years educators and a paediatric
+                        occupational therapist asked a simple question: where can toddlers get gloriously messy
+                        without anyone worrying? Our answer is a sensory art playroom built around how under-4s
+                        actually learn &mdash; through touch, sound, colour and movement.</p>
+                    <div class="flex flex-wrap justify-center gap-2" style="margin-top: 24px;">
+                        <a href="sessions-passes.html" class="btn btn-primary">Book a session <i
+                                class="ph ph-arrow-right"></i></a>
+                        <a href="facilities.html" class="btn btn-outline">Tour our space</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-path"></i> Our journey</span>
+                <h2>From pop-up to playroom</h2>
+                <p class="lead-text">A few milestones along the (very messy) way.</p>
+            </div>
+            <ol class="timeline">
+                <li class="timeline-item">
+                    <span class="timeline-dot"><i class="ph-fill ph-paint-bucket"></i></span>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2019</span>
+                        <h4>First pop-up paint mornings</h4>
+                        <p>Two educators and an OT roll out tarpaulins in a borrowed church hall.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot"><i class="ph-fill ph-storefront"></i></span>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2021</span>
+                        <h4>Playville studio opens</h4>
+                        <p>Our purpose-built space with messy art, light &amp; sound and tactile zones.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot"><i class="ph-fill ph-moon-stars"></i></span>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2023</span>
+                        <h4>Low-sensory hour launched</h4>
+                        <p>Quieter, dimmer sessions for little ones who need a gentler start.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot"><i class="ph-fill ph-trophy"></i></span>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2025</span>
+                        <h4>12,000th masterpiece</h4>
+                        <p>Over 1,200 Playville families and counting &mdash; thank you!</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Values -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-star"></i> Our values</span>
+                <h2>What we believe</h2>
+                <p class="lead-text">Four principles shape every session, material and room in our studio.</p>
+            </div>
+            <div class="grid grid-4 values-grid">
+                <div class="card">
+                    <i class="ph-fill ph-hand-pointing" style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 16px;"></i>
+                    <h4>Process over product</h4>
+                    <p>No templates, no &ldquo;right&rdquo; answer. The squish and the swirl matter more than the
+                        finished picture.</p>
+                </div>
+                <div class="card">
+                    <i class="ph-fill ph-shield-check" style="font-size: 2.5rem; color: var(--color-secondary); margin-bottom: 16px;"></i>
+                    <h4>Safe to explore</h4>
+                    <p>Taste-safe materials, hospital-grade cleaning and capped groups so parents can relax.</p>
+                </div>
+                <div class="card">
+                    <i class="ph-fill ph-brain" style="font-size: 2.5rem; color: var(--color-accent); margin-bottom: 16px;"></i>
+                    <h4>Grounded in development</h4>
+                    <p>Every zone is designed with an OT to build fine-motor, language and sensory regulation skills.</p>
+                </div>
+                <div class="card">
+                    <i class="ph-fill ph-users-three" style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 16px;"></i>
+                    <h4>Grown-ups play too</h4>
+                    <p>Sessions are built for parent and child together &mdash; connection is the real
+                        masterpiece.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="container">
+            <div class="section-header">
+                <span class="eyebrow"><i class="ph-fill ph-users-three"></i> The team</span>
+                <h2>Meet the team</h2>
+                <p class="lead-text">Qualified, CPR-certified and genuinely delighted by glitter.</p>
+            </div>
+            <div class="team-grid">
+                <article class="team-card" style="--tone: var(--color-primary);">
+                    <div class="team-photo">
+                        <img src="assets/images/staff-avatar-emma-l.jpg" alt="Emma L." loading="lazy">
+                        <span class="team-tag"><i class="ph-fill ph-paint-brush"></i> Art</span>
+                    </div>
+                    <div class="team-body">
+                        <h4>Emma L.</h4>
+                        <p class="team-role">Co-founder &amp; Lead Art Facilitator</p>
+                        <p class="team-bio">Former early-years teacher who has never met a paint colour she didn&rsquo;t like.</p>
+                        <p class="team-fact"><i class="ph-fill ph-heart"></i> Favourite mess: finger-paint rainbows</p>
+                    </div>
+                </article>
+                <article class="team-card" style="--tone: var(--color-secondary);">
+                    <div class="team-photo">
+                        <img src="assets/images/staff-avatar-sarah-j.jpg" alt="Sarah J." loading="lazy">
+                        <span class="team-tag"><i class="ph-fill ph-brain"></i> Sensory</span>
+                    </div>
+                    <div class="team-body">
+                        <h4>Sarah J.</h4>
+                        <p class="team-role">Co-founder &amp; Sensory Specialist (OT)</p>
+                        <p class="team-bio">Paediatric occupational therapist who designs every zone around how little bodies learn.</p>
+                        <p class="team-fact"><i class="ph-fill ph-heart"></i> Favourite mess: squishy sensory bins</p>
+                    </div>
+                </article>
+                <article class="team-card" style="--tone: var(--color-accent);">
+                    <div class="team-photo">
+                        <img src="assets/images/staff-avatar-david-k.jpg" alt="David K." loading="lazy">
+                        <span class="team-tag"><i class="ph-fill ph-shield-check"></i> Safety</span>
+                    </div>
+                    <div class="team-body">
+                        <h4>David K.</h4>
+                        <p class="team-role">Facility Manager</p>
+                        <p class="team-bio">Keeps the studio spotless, safe and running like clockwork between every session.</p>
+                        <p class="team-fact"><i class="ph-fill ph-heart"></i> Favourite mess: the ball pit (cleaning it)</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="container">
+            <div class="band copy-center" style="margin: 0;">
+                <span class="eyebrow"><i class="ph-fill ph-paint-brush"></i> Get started</span>
+                <h2>Come play with us</h2>
+                <p class="lead-text">Your first session includes a free studio tour and a take-home masterpiece.</p>
+                <div class="flex flex-wrap justify-center gap-2" style="margin-top: 24px;">
+                    <a href="sessions-passes.html" class="btn btn-primary btn-lg">See sessions &amp; passes</a>
+                    <a href="contact.html" class="btn btn-outline btn-lg">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="ph-fill ph-palette"></i> MiniMinds
+                    </a>
+                    <p>A safe, tactile, and joy-filled sensory art space designed exclusively for toddlers.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><i
+                                class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i
+                                class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><i class="ph-fill ph-tiktok-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="sessions-passes.html">Sessions &amp; Passes</a></li>
+                        <li><a href="birthday-parties.html">Birthday Parties</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="facilities.html">Our Facilities</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Waiver &amp; Rules</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Visit Us</h4>
+                    <ul class="footer-links" style="color: var(--color-text-muted);">
+                        <li style="margin-bottom: 10px;"><i class="ph ph-map-pin"></i> 123 Sensory Lane, Playville</li>
+                        <li style="margin-bottom: 10px;"><i class="ph ph-phone"></i> (555) 123-4567</li>
+                        <li><i class="ph ph-clock"></i> Mon&ndash;Sat: 9am &ndash; 5pm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiniMinds Sensory Playroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
